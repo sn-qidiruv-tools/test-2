@@ -214,6 +214,42 @@ html[data-theme=dark] .tind{background:#26364f}
  body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
  input,select,.pi{-webkit-user-select:text;user-select:text}
 }
+/* ===== v3 ===== */
+/* xarita ustidagi tugmalar: to'liq to'q (shaffof emas) */
+.mapw .btn.tool,#mb{background:var(--pn);color:var(--tx);border:1px solid var(--bd);box-shadow:var(--shg)}
+.mapw .btn.tool.on{background:var(--bb);color:#fff;border-color:transparent}
+/* baraban qoldiqlari: yengil chiplar */
+.dl{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding:2px 1px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dl::-webkit-scrollbar{display:none}
+.dc{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--bd);background:var(--pn);border-radius:10px;font-size:12.5px;white-space:nowrap}
+.dc i{width:8px;height:8px;border-radius:50%}
+.dc em{font-style:normal;color:var(--dim)}
+.dc u{text-decoration:none;font-weight:700}
+.dc.kam u{color:var(--wr)}.dc.tugagan u{color:var(--dg)}
+@media(min-width:900px){.dl{flex-wrap:wrap;overflow:visible}}
+/* tuman tanlash: rangli plitkalar */
+.tseg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(66px,1fr);gap:6px;padding:0;background:none;border-radius:0;overflow-x:auto;scrollbar-width:none}
+.tseg::-webkit-scrollbar{display:none}
+.tseg button{flex:none;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;padding:10px 8px 8px;text-align:left;border:1px solid var(--bd);background:var(--pn);border-radius:12px;color:var(--tx);overflow:hidden;min-width:0;transition:border-color .25s,background .25s,transform .35s var(--sp)}
+.tseg button::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c);opacity:.5;transition:opacity .25s,height .25s}
+.tseg button:active{transform:scale(.97)}
+.tseg button span{font-size:11px;letter-spacing:-.01em;font-weight:600;color:var(--dim);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tseg button b{font-size:18px;font-weight:700;line-height:1.2;letter-spacing:-.03em}
+.tseg button b small{font-size:11px;font-weight:600;color:var(--dim);margin-left:2px;letter-spacing:0}
+.tseg button em{font-style:normal;font-size:10.5px;color:var(--dim)}
+.tseg button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--pn))}
+.tseg button.on::before{opacity:1;height:4px}
+.tseg button.on span{color:var(--tx)}
+/* batafsil: faqat belgi */
+.card .row .tg{flex:0 0 auto;width:40px;padding:0;height:36px}
+.tg span{display:none}
+/* yumshoq paydo bo'lish */
+@keyframes v2in{0%{opacity:0;transform:translateY(-12px) scale(.96)}55%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes v2glow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--bl) 40%,transparent);border-color:var(--bl)}100%{box-shadow:0 0 0 16px transparent;border-color:var(--bd)}}
+.card.nw{animation:v2in .6s var(--sp) both,v2glow 1.3s ease-out .2s both}
+.dc.nw{animation:v2in .5s var(--sp) both}
+@keyframes v2bar{from{clip-path:inset(0 100% 0 0)}}
+.ani .bar i,.card.nw .bar i{animation:v2bar .8s var(--sp) both}
 </style>
 </head>
 <body data-t="baraban" data-m="0">
@@ -391,7 +427,13 @@ function simplify(P,tol){if(P.length<3)return P.slice();
   if(md>tol&&mi>0){keep[mi]=true;st.push([a,mi],[mi,b])}}
  return P.filter((_,i)=>keep[i])}
 const ts=()=>D.tuman.includes(TS)?TS:"";
-const tseg=()=>D.tuman.length<2?"":`<div class="tseg"><i class="tind"></i><button data-t="" onclick="setTS('')">Hammasi</button>${D.tuman.map(t=>`<button data-t="${t}" onclick="setTS('${t}')"><i class="d" style="background:${TC[t]}"></i>${esc(t.replace(" tuman",""))}</button>`).join("")}</div>`;
+const tseg=()=>{if(D.tuman.length<2)return"";
+ const m={},id2t={};D.baraban.forEach(b=>id2t[b.id]=b.tuman);let all=0,cap="qoldi";
+ if(tab=="tugagan"){cap="tugagan";D.baraban.filter(isFin).forEach(b=>{m[b.tuman]=(m[b.tuman]||0)+1;all++})}
+ else if(tab=="kabel"){cap="tortilgan";D.kabel.forEach(l=>{const t=id2t[l.baraban],v=+l.metr||0;m[t]=(m[t]||0)+v;all+=v})}
+ else D.baraban.filter(b=>!isFin(b)).forEach(b=>{m[b.tuman]=(m[b.tuman]||0)+b.left;all+=b.left});
+ const u=tab=="tugagan"?"ta":"m",tl=(k,c,n,v)=>`<button data-t="${k}" style="--c:${c}" onclick="setTS('${k}')"><span>${n}</span><b>${fm(v)}<small>${u}</small></b><em>${cap}</em></button>`;
+ return `<div class="tseg">${tl("","#64748b","Hammasi",all)}${D.tuman.map(t=>tl(t,TC[t]||"#64748b",esc(t.replace(" tuman","")),m[t]||0)).join("")}</div>`};
 function updTseg(el,anim){const b=[...el.querySelectorAll("button")];b.forEach(x=>x.classList.toggle("on",x.dataset.t==ts()));const a=b.find(x=>x.classList.contains("on")),i=el.querySelector(".tind");if(!a||!i)return;
  if(!anim)i.style.transition="none";i.style.width=a.offsetWidth+"px";i.style.transform="translateX("+a.offsetLeft+"px)";if(!anim){void i.offsetWidth;i.style.transition=""}}
 function updNav(nt){const n=$("nav"),a=n.querySelector("button.on"),i=n.querySelector(".nind");if(!i)return;if(!a||!a.offsetWidth){i.style.opacity=0;return}
@@ -402,8 +444,8 @@ function setTS(t){TS=t;try{localStorage.setItem("kb_ts",JSON.stringify(t))}catch
  if(tab=="baraban"&&$("bt")){$("bt").innerHTML=barTop();list()}else if(tab=="kabel"){kabellar()}else if(tab=="tugagan"){tug()}else render();paint()}
 const ldn=()=>finLoaded?"":`<div class="ldn"><span class="spin">${ic("ref",14)}</span>Tugagan barabanlar yuklanmoqda...</div>`;
 const nF=o=>Object.values(o).filter(Boolean).length,badge=n=>n?`<span class="bdg">${n}</span>`:"";
-function barTop(){const A=D.baraban.filter(b=>!isFin(b)&&(!ts()||b.tuman==ts())),mk={};A.forEach(b=>mk[b.marka]=(mk[b.marka]||0)+b.left);
- return `<div class="sum">${stat(A.length,"baraban")}${stat(fm(sum(A,"metr")),"jami m")}${stat(fm(sum(A,"used")),"ishlatildi")}${stat(fm(sum(A,"left")),"qoldi m")}</div><div class="chips">${Object.entries(mk).map(([k,v])=>`<span class="chip"><i style="background:var(--dim)"></i>${esc(k||"Markasiz")} <b>${fm(v)} m</b></span>`).join("")}</div>`}
+function barTop(){const A=D.baraban.filter(b=>!isFin(b)&&(!ts()||b.tuman==ts()));
+ return A.length?`<div class="dl">${A.map(b=>`<span class="dc ${st(b)[1]}${b.id==NEWC?" nw":""}"><i style="background:${col(b.id)}"></i><b>№${esc(b.raqam)}</b><em>${esc(b.marka)}</em><u>${fm(b.left)} m</u></span>`).join("")}</div>`:""}
 function vBar(s){const n=nF({m:F.m,h:F.h});
  s.innerHTML=tseg()+`<div id="bt">${barTop()}</div><div class="srch"><input placeholder="Qidirish: raqam yoki marka" value="${esc(F.q)}" oninput="F.q=this.value;listD()"><button class="btn sec" onclick="openF('b')">${ic("filter",16)}Filtr${badge(n)}</button></div><div id="lst"></div>`;list()}
 const ho=(a,v)=>a.map(o=>`<option value="${o[0]}" ${v==o[0]?"selected":""}>${o[1]}</option>`).join("");
@@ -421,10 +463,10 @@ function finLine(b){const t=finT(b);if(!t)return"";let d="";if(b.sana){const n=M
 const togg=(id,btn)=>{const c=btn.closest(".card"),o=!c.classList.contains("open");c.classList.toggle("open",o);o?OP.add(id):OP.delete(id);btn.querySelector("span").textContent=o?"Yopish":"Batafsil"};
 function card(b,fin){
  const s=st(b),pct=Math.max(0,Math.min(100,b.left/b.metr*100)),o=OP.has(b.id);
- return `<div class="card ${adm()?"hx2":""} ${o?"open":""}"><div class="top"><span class="dot" style="background:${col(b.id)}"></span><span class="mk">${esc(b.marka)}</span><span class="pill ${s[1]}">${s[0]}</span></div>
+ return `<div class="card ${adm()?"hx2":""} ${o?"open":""}${b.id==NEWC?" nw":""}"><div class="top"><span class="dot" style="background:${col(b.id)}"></span><span class="mk">${esc(b.marka)}</span><span class="pill ${s[1]}">${s[0]}</span></div>
  <div class="mut sm">№${esc(b.raqam)} · ${esc(b.tuman)}</div>${fin?finLine(b):""}
  <div class="qr"><b class="qn">${fm(b.left)}<small>m qoldi</small></b><div class="qb"><div class="bar"><i class="${s[1]}" style="width:${pct}%"></i></div><span>jami ${fm(b.metr)} m</span></div></div>
- <div class="row">${fin?"":`<button class="btn s go" onclick="draw('${b.id}')">${ic("route",15)}Chizishni boshlash</button>`}<button class="btn sec s tg" onclick="togg('${b.id}',this)">${ic("chev",15)}<span>${o?"Yopish":"Batafsil"}</span></button></div>
+ <div class="row">${fin?"":`<button class="btn s go" onclick="draw('${b.id}')">${ic("route",15)}Chizishni boshlash</button>`}<button class="btn sec s tg" title="Batafsil" aria-label="Batafsil" onclick="togg('${b.id}',this)">${ic("chev",15)}<span>${o?"Yopish":"Batafsil"}</span></button></div>
  <div class="dtw"><div><div class="dt sm"><div>Ishlatildi: <b>${fm(b.used)} m</b> · Jami: <b>${fm(b.metr)} m</b></div><div class="mut">Qo'shilgan: ${b.sana?fmt(b.sana):"—"}</div>${b.izoh?`<div>${ii("note")} ${esc(b.izoh)}</div>`:""}<div class="row"><button class="btn sec s" onclick="showL('${b.id}')">${ic("cable",15)}Kabellar (${nk(b.id)})</button></div></div></div></div>
  ${adm()?`<div class="acts"><button class="btn sec" title="Tahrirlash" aria-label="Tahrirlash" onclick="editD('${b.id}')">${ic("edit",16)}</button><button class="btn dng" title="O'chirish" aria-label="O'chirish" onclick="delD('${b.id}')">${ic("trash",16)}</button></div>`:""}</div>`}
 function vTug(s){
@@ -486,8 +528,8 @@ function vPan(s){
  const days=[];for(let i=13;i>=0;i--)days.push(fmt(new Date(Date.now()-i*864e5).toISOString()).slice(0,10));
  const dm={};D.kabel.forEach(l=>{const k=fmt(l.vaqt).slice(0,10);dm[k]=(dm[k]||0)+ +l.metr});const mxd=Math.max(1,...days.map(k=>dm[k]||0));
  const low=act.filter(b=>st(b)[1]=="kam");
- s.innerHTML=`<div class="dash"><div class="kpi">${[[act.length,"faol baraban"],[fm(sum(A,"metr")),"jami metr"],[fm(sum(A,"used")),"ishlatilgan m"],[fm(sum(A,"left")),"qolgan m"],[D.kabel.length,"tortilgan kabel"],[A.length-act.length,"tugagan baraban"]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")}</div>
- <div class="card wide"><div class="h">Marka va tuman bo'yicha qoldiq (m)</div>${matrix()}</div>${tumanCards()}${finCard()}<div class="card"><div class="h">Marka bo'yicha qoldiq</div>${bars(by("marka","left"),"m")}</div>
+ s.innerHTML=`<div class="dash"><div class="h" style="grid-column:1/-1;margin:0 2px -4px">Qolgan barabanlar, tuman bo'yicha</div>${tumanCards()}<div class="kpi">${[[act.length,"faol baraban"],[fm(sum(A,"metr")),"jami metr"],[fm(sum(A,"used")),"ishlatilgan m"],[fm(sum(A,"left")),"qolgan m"],[D.kabel.length,"tortilgan kabel"],[A.length-act.length,"tugagan baraban"]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")}</div>
+ <div class="card wide"><div class="h">Marka va tuman bo'yicha qoldiq (m)</div>${matrix()}</div>${finCard()}<div class="card"><div class="h">Marka bo'yicha qoldiq</div>${bars(by("marka","left"),"m")}</div>
  <div class="card"><div class="h">Tuman bo'yicha ishlatilgan</div>${bars(by("tuman","used"),"m",t=>TC[t])}</div>
  <div class="card"><div class="h">Xodimlar (tortgan kabel)</div>${bars(Object.entries(us).map(([k,v])=>[nm(k),v]).sort((a,b)=>b[1]-a[1]),"m")}</div>
  <div class="card wide"><div class="h">Oxirgi 14 kun (kunlik metr)</div><div class="cols">${days.map(k=>`<div class="col" title="${k}: ${fm(dm[k]||0)} m"><span>${fm(dm[k]||0)||""}</span><i style="height:${(dm[k]||0)/mxd*80}%"></i><span>${k.slice(0,5)}</span></div>`).join("")}</div></div>
@@ -496,7 +538,7 @@ function vPan(s){
 function viewLine(id){hl=id;mv=1;render();onMap(async()=>{await needGeo([id]);paint();const P=G[id];if(P)map.fitBounds(P,{padding:[50,50],maxZoom:18})})}
 const dform=b=>`<label>Baraban raqami<input name="r" value="${esc(b?.raqam)}"></label><label>Marka</label><div class="pf"><span>OTAK-</span><input name="m" placeholder="6, 8, 12" value="${esc(b?b.marka.replace(/^OTAK-/i,""):"")}"></div><label>Kabel uzunligi (metr)<input name="l" type="number" min="1" step="1" value="${b?fm(b.metr):""}"></label><label>Tuman<select name="t">${D.tuman.map(t=>`<option ${b&&b.tuman==t?"selected":""}>${esc(t)}</option>`).join("")}</select></label><label>Izoh (ixtiyoriy)<input name="z" value="${esc(b?.izoh)}"></label>`;
 function dget(o,b){const r=val(o,"r"),mv=val(o,"m"),m=Math.round(Number(val(o,"l")));if(!r||!mv||!(m>0)){toast("Raqam, marka va metrni kiriting","err");return null}if(b&&m<fm(b.used)){toast("Metr ishlatilgan "+fm(b.used)+" m dan kam bo'lmasin","err");return null}return{raqam:r,marka:/^[A-Za-z]/.test(mv)?mv:"OTAK-"+mv,metr:m,tuman:val(o,"t"),izoh:val(o,"z")}}
-function addD(){modal("Yangi baraban",dform(),"Qo'shish",o=>{const x=dget(o);if(!x)return false;enq("addDrum",{id:uid(),...x},"Baraban qo'shildi")})}
+function addD(){modal("Yangi baraban",dform(),"Qo'shish",o=>{const x=dget(o);if(!x)return false;{const nid=uid();NEWC=nid;enq("addDrum",{id:nid,...x},"Baraban qo'shildi");NEWC=null;setTimeout(()=>{const e=document.querySelector(".card.nw");e&&e.scrollIntoView({behavior:"smooth",block:"center"})},80)}})}
 function editD(id){const b=bd(id);modal("Barabanni tahrirlash",dform(b),"Saqlash",o=>{const x=dget(o,b);if(!x)return false;enq("editDrum",{id,...x},"Saqlandi")})}
 function delD(id){const b=bd(id),n=nk(id);modal("Baraban №"+esc(b.raqam)+" o'chirilsinmi?",`<p class="mut sm">Baraban${n?" va uning "+n+" ta kabeli":""} savatga tushadi, keyin tiklash mumkin.</p>`,"O'chirish",()=>{enq("delDrum",{id,sid:uid()},"Savatga tushdi")})}
 const lform=(m,z,mx)=>`<p class="mut sm">Ko'pi bilan <b>${mx} m</b> yozish mumkin (barabanda shuncha qolgan).</p><label>Ishlatilgan uzunlik (metr)<input name="m" type="number" step="1" min="1" max="${mx}" value="${m}"></label><label>Manzil (majburiy)<input name="z" required placeholder="Masalan: Navoiy ko'chasi, 12-uy" value="${esc(z)}"></label>`;
@@ -517,12 +559,13 @@ function visK(){
  else{A=D.kabel.slice().reverse().filter(l=>!ts()||bd(l.baraban).tuman==ts());if(A.length>MAXK){A=A.slice(0,MAXK);cut=MAXK}}
  if(hl&&!A.some(l=>l.id==hl)){const h=D.kabel.find(l=>l.id==hl);h&&A.push(h)}
  return{A,cut}}
+let LL={},curPop=null,rep=false,NEWC=null;
 function paint(){
- if(!layer)return;layer.clearLayers();
+ if(!layer)return;const keepP=(drawing||meas)?null:curPop;if(drawing||meas)curPop=null;rep=true;layer.clearLayers();LL={};
  const{A,cut}=visK(),need=[];
  A.filter(l=>l.id!=ed).forEach(l=>{const P=gp(l);if(!P){need.push(l.id);return}
-  L.polyline(P,{color:col(l.baraban),weight:l.id==hl?9:5,opacity:hl&&l.id!=hl?.4:1}).addTo(layer).bindPopup(info(l),{maxWidth:290})});
- if(need.length)needGeo(need);
+  {const pl=L.polyline(P,{color:col(l.baraban),weight:l.id==hl?9:5,opacity:hl&&l.id!=hl?.4:1}).addTo(layer);pl.bindPopup(info(l),{maxWidth:290});pl.on("popupopen",()=>{if(!rep)curPop=l.id});pl.on("popupclose",()=>{if(!rep&&curPop==l.id)curPop=null});LL[l.id]=pl}});
+ if(need.length)needGeo(need);rep=false;if(keepP&&!LL[keepP])curPop=null;if(keepP&&LL[keepP]){try{LL[keepP].openPopup()}catch(e){}}
  const nt=$("mnote");if(nt){nt.style.display=cut?"block":"none";nt.textContent=cut?"Xaritada oxirgi "+cut+" ta kabel. Ko'proq ko'rish uchun Kabellar bo'limida filtr qo'ying":""}
  paintD()}
 function paintD(){
@@ -563,7 +606,7 @@ async function startEdit(id){const l=D.kabel.find(x=>x.id==id);map&&map.closePop
  dr=l.baraban;ed=id;pts=gp(l).map(p=>p.slice());pts0=JSON.stringify(pts);lastF=null;ready=false;drawing=true;mv=1;gq(null);$("gh").textContent="";
  $("dinfo").textContent="Kabelni tahrirlash";toast("Nuqtalarni suring yoki xaritaga bosib yangi nuqta qo'shing");$("dbar").style.display="block";render();
  onMap(()=>{paint();map.fitBounds(pts,{padding:[60,60],maxZoom:18})})}
-function stopDraw(){stopAuto();draftClear();drawing=false;ed=null;pts=[];mv=0;$("dbar").style.display="none";render()}
+function stopDraw(keep){stopAuto();draftClear();drawing=false;ed=null;pts=[];if(!keep)mv=0;$("dbar").style.display="none";render()}
 const undo=()=>{pts.pop();paintD()},clearPts=()=>{pts=[];paintD()};
 function saveLine(){
  if(pts.length<2)return toast("Kamida 2 ta nuqta belgilang","err");
@@ -571,8 +614,21 @@ function saveLine(){
   moved=l&&JSON.stringify(pts)!=pts0,m0=l&&!moved?fm(l.metr):Math.min(auto,mx);
  modal("Kabelni saqlash",`<p class="mut sm">Xaritadan o'lchandi: <b>${auto} m</b>. Haqiqiy uzunlikni tekshiring.</p>`+lform(m0,l?l.izoh:"",mx),"Saqlash",o=>{
   const m=chk(o,mx);if(!m)return false;const z=val(o,"z");if(!z){toast("Manzilni yozish majburiy","err");return false}
-  if(l)enq("editLine",{id:ed,metr:m,izoh:z,nuqtalar:moved?np:undefined,avto:auto},"Saqlandi");else enq("addLine",{id:uid(),baraban:id,nuqtalar:np,avto:auto,metr:m,izoh:z},"Kabel saqlandi");
-  stopDraw()})}
+  const tid=l?ed:uid();if(l)enq("editLine",{id:tid,metr:m,izoh:z,nuqtalar:moved?np:undefined,avto:auto},"Saqlandi");else enq("addLine",{id:tid,baraban:id,nuqtalar:np,avto:auto,metr:m,izoh:z},"Kabel saqlandi");
+  stopDraw(1);showLine(tid,!l)})}
+function showLine(id,anim){
+ const go=n=>{const pl=LL[id],P=G[id];
+  if(!pl||!P||P.length<2||!layer||!layer.hasLayer(pl)){if(n<8)setTimeout(()=>go(n+1),120);return}
+  const open=()=>{const q=LL[id];if(q)try{q.openPopup()}catch(e){}};
+  if(!anim){open();return}
+  const cum=[0];for(let i=1;i<P.length;i++)cum.push(cum[i-1]+L.latLng(P[i-1]).distanceTo(L.latLng(P[i])));
+  const T=cum[cum.length-1]||1,d=500+Math.min(500,T/2),
+   part=p=>{const t=p*T;let i=1;while(i<cum.length-1&&cum[i]<t)i++;const a=P[i-1],b=P[i],f=Math.max(0,Math.min(1,(t-cum[i-1])/((cum[i]-cum[i-1])||1)));return P.slice(0,i).concat([[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]])},
+   gone=()=>LL[id]!==pl||!layer.hasLayer(pl),
+   pulse=()=>{const t1=performance.now(),f=now=>{if(gone()){open();return}const r=Math.min(1,(now-t1)/450);pl.setStyle({weight:5+4*Math.sin(r*Math.PI)});if(r<1)requestAnimationFrame(f);else{pl.setStyle({weight:5});open()}};requestAnimationFrame(f)},
+   t0=performance.now(),step=now=>{if(gone()){open();return}const r=Math.min(1,(now-t0)/d);pl.setLatLngs(part(1-Math.pow(1-r,3)));if(r<1)requestAnimationFrame(step);else{pl.setLatLngs(P);pulse()}};
+  pl.setLatLngs(part(0));requestAnimationFrame(step)};
+ go(0)}
 const xe=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function kmlOf(A){
  const k=c=>"ff"+c.slice(5,7)+c.slice(3,5)+c.slice(1,3);
