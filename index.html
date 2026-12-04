@@ -250,6 +250,113 @@ html[data-theme=dark] .tind{background:#26364f}
 .dc.nw{animation:v2in .5s var(--sp) both}
 @keyframes v2bar{from{clip-path:inset(0 100% 0 0)}}
 .ani .bar i,.card.nw .bar i{animation:v2bar .8s var(--sp) both}
+/* ===== v4: One UI uslubi ===== */
+:root{--bg:#f2f3f5;--bg2:#f2f3f5;--pn:#fff;--s2:rgba(20,24,36,.065);--s3:rgba(20,24,36,.11);--bd:rgba(20,24,36,.08);--bd2:rgba(20,24,36,.22);--tx:#111317;--dim:#6b7280;--bl:#0a74f5;--bb:#2c86ff;--ok:#12a05c;--wr:#d9780a;--dg:#e5392f;--gl:rgba(255,255,255,.93);--gb:rgba(20,24,36,.05);--sh:none;--shg:0 14px 40px rgba(17,19,23,.16),0 2px 8px rgba(17,19,23,.06);--sp:cubic-bezier(.34,1.45,.55,1);--ez:cubic-bezier(.22,.9,.3,1);--r:28px}
+html[data-theme=dark]{--bg:#0a0a0b;--bg2:#0a0a0b;--pn:#1b1c1f;--s2:rgba(255,255,255,.08);--s3:rgba(255,255,255,.14);--bd:rgba(255,255,255,.07);--bd2:rgba(255,255,255,.26);--tx:#f2f3f5;--dim:#9aa0ab;--bl:#5aa5ff;--bb:#2f7ff0;--ok:#34c98a;--wr:#f3a437;--dg:#ff6a5f;--gl:rgba(28,29,33,.93);--gb:rgba(255,255,255,.06);--sh:none;--shg:0 16px 44px rgba(0,0,0,.62)}
+body{font-family:"SamsungOne",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg)}
+/* sarlavha: katta ko'rinish maydoni */
+header{background:var(--bg);border:0;padding:calc(16px + env(safe-area-inset-top)) 20px 10px}
+.logo{gap:12px}.logo .mark{width:44px;height:44px;border-radius:15px}
+.logo b{font-size:25px;font-weight:700;letter-spacing:-.035em;line-height:1.1}.logo small{font-size:13px}
+header button{width:44px;height:44px;border-radius:50%;background:var(--pn);color:var(--tx)}
+header button.on{background:var(--bb);color:#fff}
+/* tugmalar */
+.btn{border-radius:999px;padding:13px 22px;background:var(--bb);box-shadow:none}
+.btn.s{padding:9px 16px;border-radius:999px}
+.btn.sec{background:var(--s2);color:var(--tx)}
+.btn.go{background:var(--bb);color:#fff}
+.btn.dng{background:rgba(229,57,47,.12);color:var(--dg)}
+.btn.dng{background:color-mix(in srgb,var(--dg) 14%,transparent)}
+.acts .btn{border-radius:50%;width:38px;height:38px}.xb{border-radius:50%!important}
+.card .row .btn{min-height:42px}
+.card .row .tg{width:44px;height:42px;padding:0;border-radius:999px}
+/* maydonlar */
+input,select{border-radius:999px;padding:14px 20px;background-color:var(--s2);border:0}
+select{background-position:right 18px center;padding-right:42px}
+input:focus,select:focus{box-shadow:0 0 0 2px var(--bl)}
+label{font-size:13px;font-weight:600;padding-left:6px}
+.pf span{border:0;border-radius:999px 0 0 999px}.pf input{border-radius:0 999px 999px 0}
+/* kartalar: katta yumaloq burchaklar, chegarasiz */
+.card{border:0;border-radius:28px;padding:18px;margin-bottom:12px;box-shadow:none;background:var(--pn)}
+.card.kc{padding-left:30px}
+.kc::before{left:12px;top:24px;bottom:24px;width:4px;border-radius:4px}
+.sum>div,.kpi>div{border:0;border-radius:24px;background:var(--pn);box-shadow:none}
+.sum>div{padding:16px 8px}.kpi>div{padding:20px}
+.qn{font-size:34px;letter-spacing:-.045em}.mk{font-size:20px}.top b{font-size:17px}
+.dot{width:13px;height:13px}
+.pill{border-radius:999px;padding:5px 12px;font-size:11.5px}
+.bar{height:10px;border-radius:999px;margin:13px 0 8px}.bar i{border-radius:999px}
+.bt{height:10px;border-radius:999px}.bt i{border-radius:999px}
+.h{font-size:14px;font-weight:650;color:var(--dim);margin:4px 6px 12px}
+.warn,.ldn{border-radius:22px}
+/* chiplar */
+.dc{border:0;border-radius:999px;background:var(--pn);padding:9px 15px;font-size:13px}
+.dc i{width:9px;height:9px}
+.chip{border:0;border-radius:999px;background:var(--pn)}
+.af{display:flex;margin:0 0 12px}
+.fchip{display:inline-flex;align-items:center;gap:9px;border:0;background:color-mix(in srgb,var(--c) 15%,var(--pn));color:var(--tx);border-radius:999px;padding:7px 8px 7px 14px;font-weight:600;font-size:13.5px;cursor:pointer;transition:transform .35s var(--sp)}
+.fchip:active{transform:scale(.94)}
+.fchip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.fchip b{width:22px;height:22px;border-radius:50%;background:var(--s3);display:grid;place-items:center;font-size:15px;line-height:1;font-weight:500}
+.tch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.tch button{border:0;background:var(--s2);color:var(--tx);border-radius:999px;padding:10px 16px;font-weight:600;font-size:14px;display:inline-flex;gap:8px;align-items:center;cursor:pointer;transition:background .25s,color .25s,transform .4s var(--sp)}
+.tch button:active{transform:scale(.93)}
+.tch button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.tch button.on{background:var(--bb);color:#fff}.tch button.on i{box-shadow:0 0 0 2px #fff}
+/* oynalar va menyu */
+.ov{background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modal{border-radius:36px 36px 0 0;background:var(--pn);padding:12px 24px calc(26px + env(safe-area-inset-bottom));box-shadow:var(--shg)}
+.modal::before{width:44px;background:var(--s3);margin-bottom:16px}
+.modal h3{font-size:22px;margin-bottom:16px}.ma .btn{padding:15px}
+@keyframes sheet{from{transform:translateY(120px);opacity:0}}
+.menu{border-radius:30px;border:0;padding:8px;background:var(--pn)}.mi{border-radius:22px;padding:14px 16px}
+.toast{border-radius:999px;border:0;padding:13px 22px}
+.tbar{border-radius:28px;border:0}
+/* xarita elementlari */
+.mapw .btn.tool{border-radius:999px}
+#dbar,#mbar{border-radius:30px;border:0}#lg{border-radius:22px;border:0}#bm{border:0}
+.leaflet-bar,.leaflet-control-layers{border-radius:22px!important}
+.leaflet-popup-content-wrapper{border-radius:26px}
+#login{border-radius:40px;border:0}.mark{border-radius:20px}
+/* pastki panel: suzuvchi kapsula */
+nav{border:0;border-radius:32px;background:var(--gl);box-shadow:var(--shg);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.nind{border-radius:26px;background:color-mix(in srgb,var(--bl) 14%,transparent)}
+nav button{border-radius:26px}
+nav button.on svg{animation:v4pop .55s var(--sp)}
+@keyframes v4pop{0%{transform:scale(.7)}100%{transform:none}}
+#fab{width:60px;height:60px;border-radius:50%;box-shadow:0 14px 30px rgba(44,134,255,.45);transition:transform .35s var(--sp)}
+#fab:active{transform:scale(.9) rotate(90deg)}
+@media(max-width:899px){
+ nav{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));border:0;border-radius:32px;padding:6px}
+ #dbar,#mbar{bottom:calc(92px + env(safe-area-inset-bottom))}
+ .side{padding:6px 14px 132px}
+ #sy{bottom:calc(90px + env(safe-area-inset-bottom))}
+ #fab{bottom:calc(98px + env(safe-area-inset-bottom));border-radius:50%}
+ .card{padding:16px;border-radius:26px}.qn{font-size:32px}
+ .logo b{font-size:24px}.logo .mark{width:42px;height:42px}header button{width:42px;height:42px}
+ header{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:8px}
+}
+@media(min-width:900px){
+ nav{border-radius:26px;background:var(--pn);box-shadow:none}
+ .mapw{border-radius:32px;border:0}.modal{border-radius:34px}
+}
+/* animatsiyalar: sakrovchi (spring) kirish */
+@keyframes v4up{from{opacity:0;transform:translateY(28px) scale(.93)}}
+.ani .card,.ani .sum>div,.ani .kpi>div,.ani .dc,.ani .af,.ani .srch,.ani .hb{animation:v4up .65s var(--sp) both}
+.ani .card:nth-child(1),.ani .dc:nth-child(1){animation-delay:.02s}
+.ani .card:nth-child(2),.ani .dc:nth-child(2){animation-delay:.07s}
+.ani .card:nth-child(3),.ani .dc:nth-child(3){animation-delay:.12s}
+.ani .card:nth-child(4),.ani .dc:nth-child(4){animation-delay:.17s}
+.ani .card:nth-child(5),.ani .dc:nth-child(5){animation-delay:.22s}
+.ani .card:nth-child(6),.ani .dc:nth-child(6){animation-delay:.27s}
+.ani .card:nth-child(n+7),.ani .dc:nth-child(n+7){animation-delay:.32s}
+.dtw{transition-timing-function:var(--ez)}
+.toast{animation:tin .6s var(--sp) both}
+.bar i{background-image:linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.35) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%;background-repeat:no-repeat;background-position:-100% 0}
+.ani .bar i{animation:v2bar .9s var(--ez) both,v4shine 1.2s .5s ease-out 1 both}
+@keyframes v4shine{from{background-position:-100% 0}to{background-position:200% 0}}
+.card.pk.on{box-shadow:inset 0 0 0 2px var(--bl);border-color:transparent}
+.ck{border-radius:50%}.card.on .ck::after{left:7px;top:3px}
 </style>
 </head>
 <body data-t="baraban" data-m="0">
@@ -406,7 +513,8 @@ function render(anim){
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==(mv?"xarita":tab)));updNav();
  $("fab").style.display=tab=="baraban"&&adm()&&!mv?"flex":"none";$("mn").classList.toggle("on",["tugagan","savat","tarix"].includes(tab)&&!mv);document.querySelectorAll("#menu .mi[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));
  const s=$("side");s.classList.remove("ani");if(anim){void s.offsetWidth;s.classList.add("ani")}
- ({baraban:vBar,kabel:vKab,tugagan:vTug,tarix:vTar,savat:vSav,panel:vPan}[tab])(s);{const nT=s.querySelector(".tseg");nT&&updTseg(nT,false)}paint()}
+ ({baraban:vBar,kabel:vKab,tugagan:vTug,tarix:vTar,savat:vSav,panel:vPan}[tab])(s);{const nT=s.querySelector(".tseg");nT&&updTseg(nT,false)}paint();if(anim)cu(s)}
+function cu(root){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;root.querySelectorAll(".qn,.kpi b,.sum b").forEach(e=>{const n=e.firstChild;if(!n||n.nodeType!==3)return;const t=n.nodeValue,v=parseInt(t,10);if(!/^\s*\d+\s*$/.test(t)||!(v>0)||v>1e7)return;const t0=performance.now(),f=now=>{const r=Math.min(1,(now-t0)/700);n.nodeValue=String(Math.round(v*(1-Math.pow(1-r,3))));if(r<1&&n.isConnected)requestAnimationFrame(f);else n.nodeValue=t};requestAnimationFrame(f)})}
 const opt=(a,v,all)=>`<option value="">${all}</option>`+a.map(x=>`<option ${v==x?"selected":""}>${esc(x)}</option>`).join("");
 const stat=(n,l)=>`<div><b>${n}</b><span>${l}</span></div>`;
 const deb=(f,t=150)=>{let h;return()=>{clearTimeout(h);h=setTimeout(f,t)}},listD=deb(()=>list()),kabD=deb(()=>{kabellar();paint()}),tugD=deb(()=>tug()),tarD=deb(()=>tarix());
@@ -427,13 +535,12 @@ function simplify(P,tol){if(P.length<3)return P.slice();
   if(md>tol&&mi>0){keep[mi]=true;st.push([a,mi],[mi,b])}}
  return P.filter((_,i)=>keep[i])}
 const ts=()=>D.tuman.includes(TS)?TS:"";
-const tseg=()=>{if(D.tuman.length<2)return"";
- const m={},id2t={};D.baraban.forEach(b=>id2t[b.id]=b.tuman);let all=0,cap="qoldi";
- if(tab=="tugagan"){cap="tugagan";D.baraban.filter(isFin).forEach(b=>{m[b.tuman]=(m[b.tuman]||0)+1;all++})}
- else if(tab=="kabel"){cap="tortilgan";D.kabel.forEach(l=>{const t=id2t[l.baraban],v=+l.metr||0;m[t]=(m[t]||0)+v;all+=v})}
- else D.baraban.filter(b=>!isFin(b)).forEach(b=>{m[b.tuman]=(m[b.tuman]||0)+b.left;all+=b.left});
- const u=tab=="tugagan"?"ta":"m",tl=(k,c,n,v)=>`<button data-t="${k}" style="--c:${c}" onclick="setTS('${k}')"><span>${n}</span><b>${fm(v)}<small>${u}</small></b><em>${cap}</em></button>`;
- return `<div class="tseg">${tl("","#64748b","Hammasi",all)}${D.tuman.map(t=>tl(t,TC[t]||"#64748b",esc(t.replace(" tuman","")),m[t]||0)).join("")}</div>`};
+const tseg=()=>"";
+const tChips=()=>D.tuman.length<2?"":`<label>Tuman</label><div class="tch"><input type="hidden" name="t" value="${esc(ts())}"><button type="button" data-v=""${ts()?"":' class="on"'} onclick="pickT(this)">Hammasi</button>${D.tuman.map(t=>`<button type="button" data-v="${esc(t)}" style="--c:${TC[t]||"#64748b"}"${ts()==t?' class="on"':""} onclick="pickT(this)"><i></i>${esc(t.replace(" tuman",""))}</button>`).join("")}</div>`;
+const pickT=b=>{const w=b.parentNode;w.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));w.querySelector("input").value=b.dataset.v};
+const setT=t=>{TS=t;try{localStorage.setItem("kb_ts",JSON.stringify(t))}catch(e){}};
+const gt=o=>o.querySelector("[name=t]")?val(o,"t"):ts();
+const tflag=()=>ts()?`<div class="af"><button class="fchip" style="--c:${TC[ts()]||"#64748b"}" onclick="setT('');render()"><i></i>${esc(ts())}<b>×</b></button></div>`:"";
 function updTseg(el,anim){const b=[...el.querySelectorAll("button")];b.forEach(x=>x.classList.toggle("on",x.dataset.t==ts()));const a=b.find(x=>x.classList.contains("on")),i=el.querySelector(".tind");if(!a||!i)return;
  if(!anim)i.style.transition="none";i.style.width=a.offsetWidth+"px";i.style.transform="translateX("+a.offsetLeft+"px)";if(!anim){void i.offsetWidth;i.style.transition=""}}
 function updNav(nt){const n=$("nav"),a=n.querySelector("button.on"),i=n.querySelector(".nind");if(!i)return;if(!a||!a.offsetWidth){i.style.opacity=0;return}
@@ -446,14 +553,15 @@ const ldn=()=>finLoaded?"":`<div class="ldn"><span class="spin">${ic("ref",14)}<
 const nF=o=>Object.values(o).filter(Boolean).length,badge=n=>n?`<span class="bdg">${n}</span>`:"";
 function barTop(){const A=D.baraban.filter(b=>!isFin(b)&&(!ts()||b.tuman==ts()));
  return A.length?`<div class="dl">${A.map(b=>`<span class="dc ${st(b)[1]}${b.id==NEWC?" nw":""}"><i style="background:${col(b.id)}"></i><b>№${esc(b.raqam)}</b><em>${esc(b.marka)}</em><u>${fm(b.left)} m</u></span>`).join("")}</div>`:""}
-function vBar(s){const n=nF({m:F.m,h:F.h});
- s.innerHTML=tseg()+`<div id="bt">${barTop()}</div><div class="srch"><input placeholder="Qidirish: raqam yoki marka" value="${esc(F.q)}" oninput="F.q=this.value;listD()"><button class="btn sec" onclick="openF('b')">${ic("filter",16)}Filtr${badge(n)}</button></div><div id="lst"></div>`;list()}
+function vBar(s){const n=nF({m:F.m,h:F.h,t:ts()});
+ s.innerHTML=`<div class="srch"><input placeholder="Qidirish: raqam yoki marka" value="${esc(F.q)}" oninput="F.q=this.value;listD()"><button class="btn sec" onclick="openF('b')">${ic("filter",16)}Filtr${badge(n)}</button></div>${tflag()}<div id="bt">${barTop()}</div><div id="lst"></div>`;list()}
 const ho=(a,v)=>a.map(o=>`<option value="${o[0]}" ${v==o[0]?"selected":""}>${o[1]}</option>`).join("");
 function openF(k){
+ if(k=="t"){modal("Filtr",tChips()+`<button type="button" class="btn dng s" onclick="clrF('t')">Hammasini tozalash</button>`,"Qo'llash",o=>{setT(gt(o));render()});return}
  if(k=="b"){const A=D.baraban.filter(b=>!isFin(b));
-  modal("Filtr",`<label>Marka<select name="m">${opt([...new Set(A.map(b=>b.marka))],F.m,"Barchasi")}</select></label><label>Holat<select name="h">${ho([["","Barchasi"],["ok","Yetarli"],["kam","Kam qoldi"]],F.h)}</select></label><button type="button" class="btn dng s" onclick="clrF('b')">Hammasini tozalash</button>`,"Qo'llash",o=>{F.m=val(o,"m");F.h=val(o,"h");render()})}
- else{modal("Filtr",`<label>Baraban<select name="b">${ho([["","Barchasi"]].concat(D.baraban.map(b=>[b.id,"№"+b.raqam+" "+b.marka])),KF.b)}</select></label><label>Xodim<select name="u">${ho([["","Barchasi"]].concat([...new Set(D.kabel.map(l=>l.kim))].map(u=>[u,nm(u)])),KF.u)}</select></label><div class="flt"><label>Dan<input type="date" name="f" value="${KF.from}"></label><label>Gacha<input type="date" name="g" value="${KF.to}"></label></div><button type="button" class="btn dng s" onclick="clrF('k')">Hammasini tozalash</button>`,"Qo'llash",o=>{KF.b=val(o,"b");KF.u=val(o,"u");KF.from=val(o,"f");KF.to=val(o,"g");render()})}}
-function clrF(k){if(k=="b")F={q:F.q,t:"",m:"",h:""};else if(k=="h")HF={q:HF.q,u:"",a:"",from:"",to:""};else KF={q:KF.q,t:"",b:"",u:"",from:"",to:""};const o=document.querySelector(".ov");o&&o.remove();render()}
+  modal("Filtr",`${tChips()}<label>Marka<select name="m">${opt([...new Set(A.map(b=>b.marka))],F.m,"Barchasi")}</select></label><label>Holat<select name="h">${ho([["","Barchasi"],["ok","Yetarli"],["kam","Kam qoldi"]],F.h)}</select></label><button type="button" class="btn dng s" onclick="clrF('b')">Hammasini tozalash</button>`,"Qo'llash",o=>{setT(gt(o));F.m=val(o,"m");F.h=val(o,"h");render()})}
+ else{modal("Filtr",`${tChips()}<label>Baraban<select name="b">${ho([["","Barchasi"]].concat(D.baraban.map(b=>[b.id,"№"+b.raqam+" "+b.marka])),KF.b)}</select></label><label>Xodim<select name="u">${ho([["","Barchasi"]].concat([...new Set(D.kabel.map(l=>l.kim))].map(u=>[u,nm(u)])),KF.u)}</select></label><div class="flt"><label>Dan<input type="date" name="f" value="${KF.from}"></label><label>Gacha<input type="date" name="g" value="${KF.to}"></label></div><button type="button" class="btn dng s" onclick="clrF('k')">Hammasini tozalash</button>`,"Qo'llash",o=>{setT(gt(o));KF.b=val(o,"b");KF.u=val(o,"u");KF.from=val(o,"f");KF.to=val(o,"g");render()})}}
+function clrF(k){if(k!="h")setT("");if(k=="b")F={q:F.q,t:"",m:"",h:""};else if(k=="h")HF={q:HF.q,u:"",a:"",from:"",to:""};else KF={q:KF.q,t:"",b:"",u:"",from:"",to:""};const o=document.querySelector(".ov");o&&o.remove();render()}
 function list(){
  const q=F.q.toLowerCase(),A=D.baraban.filter(b=>!isFin(b)&&(!q||(b.raqam+" "+b.marka).toLowerCase().includes(q))&&(!ts()||b.tuman==ts())&&(!F.m||b.marka==F.m)&&(!F.h||st(b)[1]==F.h));
  $("lst").innerHTML=A.map(b=>card(b)).join("")||'<p class="mut">Baraban topilmadi</p>'}
@@ -471,14 +579,14 @@ function card(b,fin){
  ${adm()?`<div class="acts"><button class="btn sec" title="Tahrirlash" aria-label="Tahrirlash" onclick="editD('${b.id}')">${ic("edit",16)}</button><button class="btn dng" title="O'chirish" aria-label="O'chirish" onclick="delD('${b.id}')">${ic("trash",16)}</button></div>`:""}</div>`}
 function vTug(s){
  const A=D.baraban.filter(b=>isFin(b)&&(!ts()||b.tuman==ts()));
- s.innerHTML=tseg()+ldn()+`<p class="mut sm" style="margin:0 2px 10px">Kabeli to'liq ishlatilgan barabanlar<span id="tgc"></span>.</p><input placeholder="Qidirish: raqam yoki marka" value="${esc(TF)}" oninput="TF=this.value;tugD()"><div id="lst"></div>`;tug()}
+ s.innerHTML=ldn()+`<div class="srch"><input placeholder="Qidirish: raqam yoki marka" value="${esc(TF)}" oninput="TF=this.value;tugD()"><button class="btn sec" onclick="openF('t')">${ic("filter",16)}Filtr${badge(nF({t:ts()}))}</button></div>${tflag()}<p class="mut sm" style="margin:0 6px 12px">Kabeli to'liq ishlatilgan barabanlar<span id="tgc"></span>.</p><div id="lst"></div>`;tug()}
 function tug(){const q=TF.toLowerCase(),A=D.baraban.filter(b=>isFin(b)&&(!ts()||b.tuman==ts())&&(!q||(b.raqam+" "+b.marka).toLowerCase().includes(q))).sort((a,b)=>tsv(finT(b))-tsv(finT(a)));
  {const tc=$("tgc");tc&&(tc.textContent=finLoaded?" ("+A.length+" ta)":"")}$("lst").innerHTML=A.map(b=>card(b,1)).join("")||(finLoaded?'<p class="mut">Tugagan baraban yo\'q</p>':'<div class="sk"></div><div class="sk"></div>')}
 function showL(id){KF={q:"",t:"",b:id,u:"",from:"",to:""};nv("kabel")}
 const can=l=>adm()||l.kim==S.u,lbtn=id=>`<button class="btn sec s" onclick="event.stopPropagation();startEdit('${id}')">${ic("edit",15)}</button><button class="btn dng s" onclick="event.stopPropagation();delL('${id}')">${ic("trash",15)}</button>`;
 function vKab(s){
- const n=nF({b:KF.b,u:KF.u,f:KF.from,z:KF.to});
- s.innerHTML=tseg()+ldn()+`<div class="sum" id="ks" style="grid-template-columns:repeat(3,1fr)"></div><div class="srch"><input placeholder="Qidirish: baraban, xodim, joy" value="${esc(KF.q)}" oninput="KF.q=this.value;kabD()"><button class="btn sec" onclick="openF('k')">${ic("filter",16)}Filtr${badge(n)}</button></div><div class="row" style="margin:0 0 10px"><button class="btn sec s" onclick="exportKmlAll()">KML Telegramga yuborish</button></div><div id="lst"></div>`;kabellar()}
+ const n=nF({b:KF.b,u:KF.u,f:KF.from,z:KF.to,t:ts()});
+ s.innerHTML=ldn()+`<div class="sum" id="ks" style="grid-template-columns:repeat(3,1fr)"></div><div class="srch"><input placeholder="Qidirish: baraban, xodim, joy" value="${esc(KF.q)}" oninput="KF.q=this.value;kabD()"><button class="btn sec" onclick="openF('k')">${ic("filter",16)}Filtr${badge(n)}</button></div>${tflag()}<div class="row" style="margin:0 0 10px"><button class="btn sec s" onclick="exportKmlAll()">KML Telegramga yuborish</button></div><div id="lst"></div>`;kabellar()}
 function kfil(){
  const q=KF.q.toLowerCase(),a=KF.from?new Date(KF.from+"T00:00:00"):0,z=KF.to?new Date(KF.to+"T23:59:59"):0;
  return D.kabel.slice().reverse().filter(l=>{const b=bd(l.baraban),t=tsv(l.vaqt);return(!ts()||b.tuman==ts())&&(!KF.u||l.kim==KF.u)&&(!KF.b||l.baraban==KF.b)&&(!a||t>=a)&&(!z||t<=z)&&(!q||[b.raqam,b.marka,b.tuman,l.kim,nm(l.kim),l.izoh].join(" ").toLowerCase().includes(q))})}
