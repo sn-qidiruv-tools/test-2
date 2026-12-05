@@ -357,6 +357,34 @@ nav button.on svg{animation:v4pop .55s var(--sp)}
 @keyframes v4shine{from{background-position:-100% 0}to{background-position:200% 0}}
 .card.pk.on{box-shadow:inset 0 0 0 2px var(--bl);border-color:transparent}
 .ck{border-radius:50%}.card.on .ck::after{left:7px;top:3px}
+/* ===== v5 ===== */
+/* baraban indeksi: tepada yopishib turadi */
+.side{padding-left:14px;padding-right:14px}
+#bt{position:sticky;top:0;z-index:15;background:var(--bg);margin:0 -14px 4px;padding:2px 14px 8px}
+.dl{flex-wrap:nowrap;overflow-x:auto;margin:0;padding:2px 1px}
+@media(min-width:900px){.dl{flex-wrap:nowrap;overflow-x:auto}}
+.dc{cursor:pointer;transition:transform .35s var(--sp),background .25s}
+.dc:active{transform:scale(.93)}
+@keyframes v5pp{0%{transform:scale(1)}38%{transform:scale(1.045);box-shadow:0 0 0 3px color-mix(in srgb,var(--bl) 40%,transparent)}100%{transform:none;box-shadow:0 0 0 0 transparent}}
+#lst .card.pp{animation:v5pp .85s var(--sp) both}
+/* ixcham baraban kartasi */
+.bl .card{content-visibility:visible;padding:14px 16px 12px;margin-bottom:10px}
+.bl .qr{margin-top:6px}
+.bl .bar{margin:10px 0 4px}
+.bl .row{margin-top:8px}
+.qn.kam{color:var(--wr)}.qn.tugagan{color:var(--dg)}
+.dh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.dh b{font-size:15px}
+/* kabel: sana tezkor filtri va faol filtr belgilari */
+.dq{display:flex;gap:6px;align-items:center;overflow-x:auto;margin:0 0 12px;padding:1px;scrollbar-width:none}
+.dq::-webkit-scrollbar{display:none}
+.dq .dql{flex:none;font-size:12.5px;font-weight:650;color:var(--dim);padding:0 4px 0 6px}
+.dq button{flex:none;border:0;background:var(--pn);color:var(--tx);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:background .25s,color .25s,transform .35s var(--sp)}
+.dq button.on{background:var(--bb);color:#fff}
+.dq button:active{transform:scale(.94)}
+.af{flex-wrap:wrap;gap:8px}
+/* yuklash xatosi */
+.ldn.err{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--dg)}
 </style>
 </head>
 <body data-t="baraban" data-m="0">
@@ -401,7 +429,7 @@ const COL=["#2563eb","#e5701a","#12a150","#8b5cf6","#d4a017","#e11d74","#0891b2"
 const G=J("kb_g")||{},GP={},GF={},gp=l=>{const g=G[l.id];return g&&(!l.n||g.length===l.n)?g:null},bd=id=>D.baraban.find(b=>b.id==id)||{},TC={"Buxoro tuman":"#2563eb","Kogon tuman":"#ff9500","Qorovulbozor tuman":"#ff3b30"},col=id=>TC[bd(id).tuman]||"#64748b";
 const fm=n=>Math.round(+n||0),sum=(A,k)=>A.reduce((a,b)=>a+(+b[k]||0),0),uid=()=>Math.random().toString(16).slice(2,10),sleep=t=>new Promise(r=>setTimeout(r,t));
 const isFin=b=>fm(b.left)<=0;
-function fmt(s){s=String(s||"");if(/^\d{4}-\d\d-\d\dT/.test(s)){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tashkent",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date(s)).reduce((a,x)=>(a[x.type]=x.value,a),{});return `${p.day}.${p.month}.${p.year} ${p.hour}:${p.minute}`}return s}
+function fmt(s){s=String(s||"");if(/^\d{4}-\d\d-\d\dT/.test(s)){const c=fmt.c||(fmt.c=new Map),h=c.get(s);if(h!==undefined)return h;const f=fmt.f||(fmt.f=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tashkent",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})),p=f.formatToParts(new Date(s)).reduce((a,x)=>(a[x.type]=x.value,a),{}),r=`${p.day}.${p.month}.${p.year} ${p.hour}:${p.minute}`;if(c.size>60000)c.clear();c.set(s,r);return r}return s}
 const nowS=()=>fmt(new Date().toISOString());
 function tsv(s){const m=fmt(s).match(/(\d+)\.(\d+)\.(\d+) (\d+):(\d+)/);return m?new Date(+m[3],m[2]-1,+m[1],+m[4],+m[5]):new Date(0)}
 function toast(m,t){const e=document.createElement("div");e.className="toast "+(t||"ok");e.textContent=m;$("toasts").appendChild(e);setTimeout(()=>e.remove(),3200)}
@@ -413,8 +441,8 @@ function mergePart(j){
  D.baraban=j.baraban.concat(keep.filter(b=>!newIds.has(b.id)));
  D.kabel=j.kabel.concat(D.kabel.filter(l=>keepIds.has(l.baraban)&&!newIds.has(l.baraban)));
  if(j.part=="fin")finLoaded=true}
-function loadParts(){const e0=ep,pa=api("list",{part:"act"}),pf=api("list",{part:"fin"});
- pf.then(({j})=>{if(e0!=ep||j.err||Q.length)return;adopt(j)}).catch(()=>{});
+function loadParts(){const e0=ep,pa=api("list",{part:"act"});
+ loadFin();
  return pa.then(({j})=>{if(j.err)throw new Error(j.err);return e0!=ep?null:j})}
 function adopt(j,full){if(j.v){lastV=j.v;if(full)fullV=j.v}const sg=()=>JSON.stringify([D.baraban,D.kabel,D.tuman,D.tarix,D.savat,D.tgerr,finLoaded],(k,v)=>k=="_p"?undefined:v),o=sg();if(j.part)mergePart(j);else{D=Object.assign(D,j);finLoaded=true}cache();if(o===sg())return;const a=document.activeElement;if(a&&a.tagName=="INPUT"&&a.closest("#side"))return;render()}
 function syncUI(off){const e=$("sy");e.className=Q.length||off?"on"+(off?" off":""):"";e.innerHTML=Q.length||off?`<span class="spin">${ic("ref",13)}</span>${off?"Oflayn, qayta uriniladi":"Saqlanmoqda"}`:""}
@@ -462,7 +490,7 @@ async function doLogin(){
 let pollId=null,ep=0;
 function logout(force){
  if(!force&&Q.length)return modal("Chiqishni tasdiqlang",`<p class="mut sm">Hali yuborilmagan ${Q.length} ta amal bor. Internet bo'lmasa ular yo'qoladi. Baribir chiqasizmi?</p>`,"Chiqish",()=>{logout(true)});
- ep++;running=false;need=false;closeMenu();["kb_s","kb_d","kb_q","kb_g","kb_draft","kb_ts"].forEach(k=>localStorage.removeItem(k));
+ ep++;running=false;need=false;finBusy=false;finErr="";finTry=0;closeMenu();["kb_s","kb_d","kb_q","kb_g","kb_draft","kb_ts"].forEach(k=>localStorage.removeItem(k));
  clearInterval(pollId);stopAuto();drawing=false;ed=null;pts=[];meas=false;hl=null;mv=0;
  S=null;Q=[];TS="";finLoaded=false;D={baraban:[],kabel:[],tuman:[],tarix:[],savat:[],tgerr:""};for(const k in G)delete G[k];lastV=fullV=null;
  ["app","dbar","mbar"].forEach(i=>$(i).style.display="none");const sp=$("splash");sp&&sp.remove();
@@ -505,7 +533,7 @@ function needMap(){
 function onMap(fn){needMap().then(()=>setTimeout(()=>{map.invalidateSize();fn()},70))}
 function nv(t){if(t=="xarita"){mv=1;onMap(()=>{});render();return}
  if(drawing)return toast("Avval chizishni tugating yoki bekor qiling","err");
- tab=t;mv=0;hl=null;if(t!="tarix"){TSm=false;TSel.clear()}render(true);if(["tarix","savat","panel"].includes(t))refresh();if(innerWidth>=900)onMap(()=>{})}
+ tab=t;mv=0;hl=null;if(t!="tarix"){TSm=false;TSel.clear()}render(true);if(!finLoaded&&(t=="tugagan"||t=="kabel")){finTry=0;loadFin()}if(["tarix","savat","panel"].includes(t))refresh();if(innerWidth>=900)onMap(()=>{})}
 function backList(){mv=0;hl=null;render();paint()}
 const st=b=>isFin(b)?["Tugagan","tugagan"]:b.left<=b.metr*.1?["Kam qoldi","kam"]:["Yetarli","ok"];
 function render(anim){
@@ -549,18 +577,53 @@ addEventListener("resize",()=>{if(!S)return;updNav(true);const t=document.queryS
 function setTS(t){TS=t;try{localStorage.setItem("kb_ts",JSON.stringify(t))}catch(e){}
  const te=document.querySelector("#side .tseg");te&&updTseg(te,true);
  if(tab=="baraban"&&$("bt")){$("bt").innerHTML=barTop();list()}else if(tab=="kabel"){kabellar()}else if(tab=="tugagan"){tug()}else render();paint()}
-const ldn=()=>finLoaded?"":`<div class="ldn"><span class="spin">${ic("ref",14)}</span>Tugagan barabanlar yuklanmoqda...</div>`;
+let finBusy=false,finErr="",finTry=0;
+const ldn=()=>finLoaded?"":(finErr&&!finBusy?`<div class="ldn err"><span>Tugagan barabanlarni yuklab bo'lmadi: ${esc(finErr)}</span><button class="btn sec s" onclick="retryFin()">Qayta urinish</button></div>`:`<div class="ldn"><span class="spin">${ic("ref",14)}</span>Tugagan barabanlar yuklanmoqda...</div>`);
+function retryFin(){finTry=0;finErr="";loadFin();render()}
+function finRetry(ms){if(finTry++<6)setTimeout(loadFin,ms||2500+finTry*1500);if(tab=="tugagan"||tab=="kabel")render()}
+function loadFin(){
+ if(finLoaded||finBusy||!S)return;
+ finBusy=true;finErr="";
+ const e0=ep,to=new Promise((_,r)=>setTimeout(()=>r(new Error("server javob bermadi")),30000));
+ Promise.race([api("list",{part:"fin"}),to]).then(({j})=>{
+  finBusy=false;
+  if(e0!=ep){finRetry(1500);return}
+  if(j.err){finErr=j.err.replace(/^BUSY: /,"");finRetry();return}
+  if(Q.length){finRetry(2500);return}
+  adopt(j);finErr="";finTry=0;if(adm())bgFull()
+ }).catch(e=>{finBusy=false;finErr=/server/.test(e.message)?e.message:"internet yo'q";finRetry()})}
 const nF=o=>Object.values(o).filter(Boolean).length,badge=n=>n?`<span class="bdg">${n}</span>`:"";
 function barTop(){const A=D.baraban.filter(b=>!isFin(b)&&(!ts()||b.tuman==ts()));
- return A.length?`<div class="dl">${A.map(b=>`<span class="dc ${st(b)[1]}${b.id==NEWC?" nw":""}"><i style="background:${col(b.id)}"></i><b>№${esc(b.raqam)}</b><em>${esc(b.marka)}</em><u>${fm(b.left)} m</u></span>`).join("")}</div>`:""}
+ return A.length?`<div class="dl" onwheel="if(Math.abs(event.deltaY)>Math.abs(event.deltaX)){this.scrollLeft+=event.deltaY;event.preventDefault()}">${A.map(b=>`<span class="dc ${st(b)[1]}${b.id==NEWC?" nw":""}" role="button" tabindex="0" onclick="goDrum('${b.id}')"><i style="background:${col(b.id)}"></i><b>№${esc(b.raqam)}</b><em>${esc(b.marka)}</em><u>${fm(b.left)} m</u></span>`).join("")}</div>`:""}
+function goDrum(id){
+ const side=$("side"),el=side&&side.querySelector('#lst .card[data-id="'+id+'"]');
+ if(!el){if(!goDrum.r){goDrum.r=1;F={q:"",t:"",m:"",h:""};render();setTimeout(()=>{goDrum.r=0;goDrum(id)},90)}return}
+ const bt=$("bt"),off=(bt?bt.offsetHeight:0)+6,top=Math.max(0,el.getBoundingClientRect().top-side.getBoundingClientRect().top+side.scrollTop-off),at=Math.abs(side.scrollTop-top)<8;
+ const pulse=()=>{el.classList.remove("pp");void el.offsetWidth;el.classList.add("pp");setTimeout(()=>el.classList.remove("pp"),950)};
+ if(at){pulse();return}
+ side.scrollTo({top,behavior:"smooth"});
+ let last=-1,n=0;const t0=performance.now(),f=()=>{const y=side.scrollTop;n=Math.abs(y-last)<1?n+1:0;last=y;if(n>=6||performance.now()-t0>1800)pulse();else requestAnimationFrame(f)};requestAnimationFrame(f)}
 function vBar(s){const n=nF({m:F.m,h:F.h,t:ts()});
- s.innerHTML=`<div class="srch"><input placeholder="Qidirish: raqam yoki marka" value="${esc(F.q)}" oninput="F.q=this.value;listD()"><button class="btn sec" onclick="openF('b')">${ic("filter",16)}Filtr${badge(n)}</button></div>${tflag()}<div id="bt">${barTop()}</div><div id="lst"></div>`;list()}
+ s.innerHTML=`<div class="srch"><input placeholder="Qidirish: raqam yoki marka" value="${esc(F.q)}" oninput="F.q=this.value;listD()"><button class="btn sec" onclick="openF('b')">${ic("filter",16)}Filtr${badge(n)}</button></div>${tflag()}<div id="bt">${barTop()}</div><div id="lst" class="bl"></div>`;list()}
 const ho=(a,v)=>a.map(o=>`<option value="${o[0]}" ${v==o[0]?"selected":""}>${o[1]}</option>`).join("");
 function openF(k){
  if(k=="t"){modal("Filtr",tChips()+`<button type="button" class="btn dng s" onclick="clrF('t')">Hammasini tozalash</button>`,"Qo'llash",o=>{setT(gt(o));render()});return}
  if(k=="b"){const A=D.baraban.filter(b=>!isFin(b));
   modal("Filtr",`${tChips()}<label>Marka<select name="m">${opt([...new Set(A.map(b=>b.marka))],F.m,"Barchasi")}</select></label><label>Holat<select name="h">${ho([["","Barchasi"],["ok","Yetarli"],["kam","Kam qoldi"]],F.h)}</select></label><button type="button" class="btn dng s" onclick="clrF('b')">Hammasini tozalash</button>`,"Qo'llash",o=>{setT(gt(o));F.m=val(o,"m");F.h=val(o,"h");render()})}
- else{modal("Filtr",`${tChips()}<label>Baraban<select name="b">${ho([["","Barchasi"]].concat(D.baraban.map(b=>[b.id,"№"+b.raqam+" "+b.marka])),KF.b)}</select></label><label>Xodim<select name="u">${ho([["","Barchasi"]].concat([...new Set(D.kabel.map(l=>l.kim))].map(u=>[u,nm(u)])),KF.u)}</select></label><div class="flt"><label>Dan<input type="date" name="f" value="${KF.from}"></label><label>Gacha<input type="date" name="g" value="${KF.to}"></label></div><button type="button" class="btn dng s" onclick="clrF('k')">Hammasini tozalash</button>`,"Qo'llash",o=>{setT(gt(o));KF.b=val(o,"b");KF.u=val(o,"u");KF.from=val(o,"f");KF.to=val(o,"g");render()})}}
+ else{modal("Filtr",`${tChips()}<label>Baraban<select name="b">${ho([["","Barchasi"]].concat(D.baraban.map(b=>[b.id,"№"+b.raqam+" "+b.marka])),KF.b)}</select></label><label>Xodim<select name="u">${ho([["","Barchasi"]].concat([...new Set(D.kabel.map(l=>l.kim))].map(u=>[u,nm(u)])),KF.u)}</select></label><div class="flt"><label>Boshlanish sanasi<input type="date" name="f" value="${KF.from}"></label><label>Tugash sanasi<input type="date" name="g" value="${KF.to}"></label></div><button type="button" class="btn dng s" onclick="clrF('k')">Hammasini tozalash</button>`,"Qo'llash",o=>{setT(gt(o));KF.b=val(o,"b");KF.u=val(o,"u");KF.from=val(o,"f");KF.to=val(o,"g");render()})}}
+const dmy=x=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(x||"");return m?m[3]+"."+m[2]+"."+m[1]:""};
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const todayY=()=>{const m=/^(\d\d)\.(\d\d)\.(\d{4})/.exec(fmt(new Date().toISOString()));return m?m[3]+"-"+m[2]+"-"+m[1]:ymd(new Date())};
+const kRange=n=>{if(!n)return["",""];const t=todayY(),p=t.split("-").map(Number);return[ymd(new Date(p[0],p[1]-1,p[2]-(n-1))),t]};
+function kPreset(n){const r=kRange(n);KF.from=r[0];KF.to=r[1];render()}
+function clrK(k){if(k=="t")setT("");else if(k=="d"){KF.from="";KF.to=""}else KF[k]="";render()}
+function kflags(){
+ const cur=KF.from+"|"+KF.to,act=[0,1,7,30].find(n=>kRange(n).join("|")==cur),custom=(KF.from||KF.to)&&act===undefined,
+  dq=`<div class="dq"><span class="dql">Sana</span>${[[0,"Hammasi"],[1,"Bugun"],[7,"7 kun"],[30,"30 kun"]].map(a=>`<button class="${act===a[0]?"on":""}" onclick="kPreset(${a[0]})">${a[1]}</button>`).join("")}<button class="${custom?"on":""}" onclick="openF('k')">${custom?(dmy(KF.from)||"...")+" – "+(dmy(KF.to)||"..."):"Oraliq..."}</button></div>`,ch=[];
+ if(ts())ch.push([TC[ts()]||"#64748b",ts(),"t"]);
+ if(KF.b){const b=D.baraban.find(x=>x.id==KF.b);ch.push(["var(--bl)","Baraban "+(b?"№"+b.raqam+" "+b.marka:""),"b"])}
+ if(KF.u)ch.push(["var(--bl)","Xodim: "+nm(KF.u),"u"]);
+ return dq+(ch.length?`<div class="af">${ch.map(c=>`<button class="fchip" style="--c:${c[0]}" onclick="clrK('${c[2]}')"><i></i>${esc(c[1])}<b>×</b></button>`).join("")}</div>`:"")}
 function clrF(k){if(k!="h")setT("");if(k=="b")F={q:F.q,t:"",m:"",h:""};else if(k=="h")HF={q:HF.q,u:"",a:"",from:"",to:""};else KF={q:KF.q,t:"",b:"",u:"",from:"",to:""};const o=document.querySelector(".ov");o&&o.remove();render()}
 function list(){
  const q=F.q.toLowerCase(),A=D.baraban.filter(b=>!isFin(b)&&(!q||(b.raqam+" "+b.marka).toLowerCase().includes(q))&&(!ts()||b.tuman==ts())&&(!F.m||b.marka==F.m)&&(!F.h||st(b)[1]==F.h));
@@ -571,22 +634,21 @@ function finLine(b){const t=finT(b);if(!t)return"";let d="";if(b.sana){const n=M
 const togg=(id,btn)=>{const c=btn.closest(".card"),o=!c.classList.contains("open");c.classList.toggle("open",o);o?OP.add(id):OP.delete(id);btn.querySelector("span").textContent=o?"Yopish":"Batafsil"};
 function card(b,fin){
  const s=st(b),pct=Math.max(0,Math.min(100,b.left/b.metr*100)),o=OP.has(b.id);
- return `<div class="card ${adm()?"hx2":""} ${o?"open":""}${b.id==NEWC?" nw":""}"><div class="top"><span class="dot" style="background:${col(b.id)}"></span><span class="mk">${esc(b.marka)}</span><span class="pill ${s[1]}">${s[0]}</span></div>
- <div class="mut sm">№${esc(b.raqam)} · ${esc(b.tuman)}</div>${fin?finLine(b):""}
- <div class="qr"><b class="qn">${fm(b.left)}<small>m qoldi</small></b><div class="qb"><div class="bar"><i class="${s[1]}" style="width:${pct}%"></i></div><span>jami ${fm(b.metr)} m</span></div></div>
+ return `<div class="card ${adm()?"hx2":""} ${o?"open":""}${b.id==NEWC?" nw":""}" data-id="${b.id}"><div class="top"><span class="dot" style="background:${col(b.id)}"></span><span class="mk">${esc(b.marka)}</span>${fin?`<span class="pill ${s[1]}">${s[0]}</span>`:""}</div>${fin?`<div class="mut sm">№${esc(b.raqam)} · ${esc(b.tuman)}</div>${finLine(b)}`:""}
+ <div class="qr"><b class="qn ${s[1]}">${fm(b.left)}<small>m qoldi</small></b><div class="qb"><div class="bar"><i class="${s[1]}" style="width:${pct}%"></i></div>${fin?`<span>jami ${fm(b.metr)} m</span>`:""}</div></div>
  <div class="row">${fin?"":`<button class="btn s go" onclick="draw('${b.id}')">${ic("route",15)}Chizishni boshlash</button>`}<button class="btn sec s tg" title="Batafsil" aria-label="Batafsil" onclick="togg('${b.id}',this)">${ic("chev",15)}<span>${o?"Yopish":"Batafsil"}</span></button></div>
- <div class="dtw"><div><div class="dt sm"><div>Ishlatildi: <b>${fm(b.used)} m</b> · Jami: <b>${fm(b.metr)} m</b></div><div class="mut">Qo'shilgan: ${b.sana?fmt(b.sana):"—"}</div>${b.izoh?`<div>${ii("note")} ${esc(b.izoh)}</div>`:""}<div class="row"><button class="btn sec s" onclick="showL('${b.id}')">${ic("cable",15)}Kabellar (${nk(b.id)})</button></div></div></div></div>
+ <div class="dtw"><div><div class="dt sm">${fin?"":`<div class="dh"><span class="pill ${s[1]}">${s[0]}</span><b>№${esc(b.raqam)}</b><span class="mut">${esc(b.tuman)}</span></div>`}<div>Ishlatildi: <b>${fm(b.used)} m</b> · Jami: <b>${fm(b.metr)} m</b></div><div class="mut">Qo'shilgan: ${b.sana?fmt(b.sana):"—"}</div>${b.izoh?`<div>${ii("note")} ${esc(b.izoh)}</div>`:""}<div class="row"><button class="btn sec s" onclick="showL('${b.id}')">${ic("cable",15)}Kabellar (${nk(b.id)})</button></div></div></div></div>
  ${adm()?`<div class="acts"><button class="btn sec" title="Tahrirlash" aria-label="Tahrirlash" onclick="editD('${b.id}')">${ic("edit",16)}</button><button class="btn dng" title="O'chirish" aria-label="O'chirish" onclick="delD('${b.id}')">${ic("trash",16)}</button></div>`:""}</div>`}
 function vTug(s){
  const A=D.baraban.filter(b=>isFin(b)&&(!ts()||b.tuman==ts()));
  s.innerHTML=ldn()+`<div class="srch"><input placeholder="Qidirish: raqam yoki marka" value="${esc(TF)}" oninput="TF=this.value;tugD()"><button class="btn sec" onclick="openF('t')">${ic("filter",16)}Filtr${badge(nF({t:ts()}))}</button></div>${tflag()}<p class="mut sm" style="margin:0 6px 12px">Kabeli to'liq ishlatilgan barabanlar<span id="tgc"></span>.</p><div id="lst"></div>`;tug()}
 function tug(){const q=TF.toLowerCase(),A=D.baraban.filter(b=>isFin(b)&&(!ts()||b.tuman==ts())&&(!q||(b.raqam+" "+b.marka).toLowerCase().includes(q))).sort((a,b)=>tsv(finT(b))-tsv(finT(a)));
- {const tc=$("tgc");tc&&(tc.textContent=finLoaded?" ("+A.length+" ta)":"")}$("lst").innerHTML=A.map(b=>card(b,1)).join("")||(finLoaded?'<p class="mut">Tugagan baraban yo\'q</p>':'<div class="sk"></div><div class="sk"></div>')}
+ {const tc=$("tgc");tc&&(tc.textContent=finLoaded?" ("+A.length+" ta)":"")}$("lst").innerHTML=A.map(b=>card(b,1)).join("")||(finLoaded?'<p class="mut">Tugagan baraban yo\'q</p>':finErr?"":'<div class="sk"></div><div class="sk"></div>')}
 function showL(id){KF={q:"",t:"",b:id,u:"",from:"",to:""};nv("kabel")}
 const can=l=>adm()||l.kim==S.u,lbtn=id=>`<button class="btn sec s" onclick="event.stopPropagation();startEdit('${id}')">${ic("edit",15)}</button><button class="btn dng s" onclick="event.stopPropagation();delL('${id}')">${ic("trash",15)}</button>`;
 function vKab(s){
  const n=nF({b:KF.b,u:KF.u,f:KF.from,z:KF.to,t:ts()});
- s.innerHTML=ldn()+`<div class="sum" id="ks" style="grid-template-columns:repeat(3,1fr)"></div><div class="srch"><input placeholder="Qidirish: baraban, xodim, joy" value="${esc(KF.q)}" oninput="KF.q=this.value;kabD()"><button class="btn sec" onclick="openF('k')">${ic("filter",16)}Filtr${badge(n)}</button></div>${tflag()}<div class="row" style="margin:0 0 10px"><button class="btn sec s" onclick="exportKmlAll()">KML Telegramga yuborish</button></div><div id="lst"></div>`;kabellar()}
+ s.innerHTML=ldn()+`<div class="sum" id="ks" style="grid-template-columns:repeat(3,1fr)"></div><div class="srch"><input placeholder="Qidirish: baraban, xodim, joy" value="${esc(KF.q)}" oninput="KF.q=this.value;kabD()"><button class="btn sec" onclick="openF('k')">${ic("filter",16)}Filtr${badge(n)}</button></div>${kflags()}<div class="row" style="margin:0 0 10px"><button class="btn sec s" onclick="exportKmlAll()">KML Telegramga yuborish</button></div><div id="lst"></div>`;kabellar()}
 function kfil(){
  const q=KF.q.toLowerCase(),a=KF.from?new Date(KF.from+"T00:00:00"):0,z=KF.to?new Date(KF.to+"T23:59:59"):0;
  return D.kabel.slice().reverse().filter(l=>{const b=bd(l.baraban),t=tsv(l.vaqt);return(!ts()||b.tuman==ts())&&(!KF.u||l.kim==KF.u)&&(!KF.b||l.baraban==KF.b)&&(!a||t>=a)&&(!z||t<=z)&&(!q||[b.raqam,b.marka,b.tuman,l.kim,nm(l.kim),l.izoh].join(" ").toLowerCase().includes(q))})}
@@ -617,7 +679,7 @@ function tDel(){const ids=tIds();if(!ids.length)return toast("Avval yozuvlarni t
 const delT=id=>enq("delTarix",{ids:[id]},"Tarix yozuvi o'chirildi");
 function delTAll(){const A=tfil(),all=!(HF.q||HF.u||HF.a||HF.from||HF.to);if(!A.length)return toast("O'chiriladigan yozuv yo'q","err");
  modal(all?"Butun tarix o'chirilsinmi?":"Filtrdagi yozuvlar o'chirilsinmi?",`<p class="mut sm">${all?"Barcha":A.length} ta yozuv butunlay o'chiriladi. Buni qaytarib bo'lmaydi.</p>`,"O'chirish",()=>{enq("delTarix",all?{all:true}:{ids:A.map(h=>h.id)},"Tarix o'chirildi")})}
-function openFH(){modal("Filtr",`<label>Xodim<select name="u">${ho([["","Barchasi"]].concat([...new Set(D.tarix.map(h=>h.kim))].map(u=>[u,nm(u)])),HF.u)}</select></label><label>Amal turi<select name="a">${opt([...new Set(D.tarix.map(h=>h.amal))],HF.a,"Barchasi")}</select></label><div class="flt"><label>Dan<input type="date" name="f" value="${HF.from}"></label><label>Gacha<input type="date" name="g" value="${HF.to}"></label></div><button type="button" class="btn dng s" onclick="clrF('h')">Hammasini tozalash</button>`,"Qo'llash",o=>{HF.u=val(o,"u");HF.a=val(o,"a");HF.from=val(o,"f");HF.to=val(o,"g");render()})}
+function openFH(){modal("Filtr",`<label>Xodim<select name="u">${ho([["","Barchasi"]].concat([...new Set(D.tarix.map(h=>h.kim))].map(u=>[u,nm(u)])),HF.u)}</select></label><label>Amal turi<select name="a">${opt([...new Set(D.tarix.map(h=>h.amal))],HF.a,"Barchasi")}</select></label><div class="flt"><label>Boshlanish sanasi<input type="date" name="f" value="${HF.from}"></label><label>Tugash sanasi<input type="date" name="g" value="${HF.to}"></label></div><button type="button" class="btn dng s" onclick="clrF('h')">Hammasini tozalash</button>`,"Qo'llash",o=>{HF.u=val(o,"u");HF.a=val(o,"a");HF.from=val(o,"f");HF.to=val(o,"g");render()})}
 function vSav(s){s.innerHTML=`<p class="mut sm" style="margin:0 2px 10px">${adm()?"O'chirilgan baraban va kabellar shu yerga tushadi.":"Siz o'chirgan kabellar shu yerga tushadi."} Tiklash mumkin.</p>`+(D.savat.map(x=>`<div class="card"><b>${x.tur=="baraban"?"Baraban":"Kabel"}</b><div class="sm">${esc(x.info)}</div><div class="mut sm">${fmt(x.vaqt)} · ${esc(nm(x.kim))} o'chirgan</div><div class="row"><button class="btn s" onclick="rest('${x.id}')">${ic("back",15)}Tiklash</button>${adm()?`<button class="btn dng s" onclick="purge('${x.id}')">Butunlay o'chirish</button>`:""}</div></div>`).join("")||'<p class="mut">Savat bo\'sh</p>')}
 const rest=id=>enq("restore",{id},"Tiklanmoqda...");
 const purge=id=>modal("Butunlay o'chirilsinmi?",'<p class="mut sm">Bu amalni qaytarib bo\'lmaydi.</p>',"O'chirish",()=>{enq("purge",{id},"O'chirildi")});
@@ -737,7 +799,7 @@ function showLine(id,anim){
    t0=performance.now(),step=now=>{if(gone()){open();return}const r=Math.min(1,(now-t0)/d);pl.setLatLngs(part(1-Math.pow(1-r,3)));if(r<1)requestAnimationFrame(step);else{pl.setLatLngs(P);pulse()}};
   pl.setLatLngs(part(0));requestAnimationFrame(step)};
  go(0)}
-const xe=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const xe=s=>xclean(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function kmlOf(A){
  const k=c=>"ff"+c.slice(5,7)+c.slice(3,5)+c.slice(1,3);
  const pm=A.filter(l=>gp(l)).map(l=>{const b=bd(l.baraban),P=gp(l),a=P[0],z=P[P.length-1],d=`Baraban №${b.raqam} (${b.marka}), ${b.tuman}\nUzunlik: ${fm(l.metr)} m\nXodim: ${nm(l.kim)}\nVaqt: ${fmt(l.vaqt)}${l.izoh?"\nManzil: "+l.izoh:""}`;
@@ -793,7 +855,8 @@ function zipStore(files){
  parts.push(...cd,new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cs),...u32(off),0,0]));
  return new Blob(parts,{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
 const xcol=n=>{let r="";n++;while(n>0){const m=(n-1)%26;r=String.fromCharCode(65+m)+r;n=Math.floor((n-1)/26)}return r};
-const xesc=v=>String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function xclean(v){v=String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,"");if(!/[\uD800-\uDFFF]/.test(v))return v;let o="";for(let i=0;i<v.length;i++){const c=v.charCodeAt(i);if(c>=0xD800&&c<=0xDBFF){const d=v.charCodeAt(i+1);if(d>=0xDC00&&d<=0xDFFF){o+=v[i]+v[i+1];i++}}else if(c<0xDC00||c>0xDFFF)o+=v[i]}return o}
+const xesc=v=>xclean(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function xsheet(rows,w){
  const body=rows.map((row,i)=>`<row r="${i+1}">`+row.map((v,j)=>{const ref=xcol(j)+(i+1),st=i==0?' s="1"':"";
   if(v===null||v===undefined||v==="")return `<c r="${ref}"${st}/>`;
@@ -836,10 +899,10 @@ function locate(){
  ()=>toast("Joylashuvni aniqlab bo'lmadi. GPS ruxsatini tekshiring","err"),{enableHighAccuracy:true,timeout:8000}))}
 function bgFull(){setTimeout(()=>{const e0=ep;if(!S||fullV||drawing||Q.length||running||document.hidden)return;api("list",{full:1}).then(({j})=>{if(!S||e0!=ep||j.err||Q.length||drawing)return;adopt(j,1)}).catch(()=>{})},2500)}
 if(S){$("login").style.display="none";
- if(D.baraban.length||D.tuman.length){const sp=$("splash");sp&&sp.remove();start();loadParts().then(j=>{if(j)adopt(j)}).catch(()=>{});bgFull()}
+ if(D.baraban.length||D.tuman.length){const sp=$("splash");sp&&sp.remove();start();loadParts().then(j=>{if(j)adopt(j)}).catch(()=>{})}
  else{$("splash").style.display="flex";$("spm").innerHTML=ic("drum",36);
   const hideSp=()=>{const e=$("splash");if(!e)return;e.classList.add("out");setTimeout(()=>e.remove(),600)};
-  loadParts().then(j=>{if(!j)return;mergePart(j);cache();start();hideSp();bgFull()}).catch(e=>{const sp=$("splash");sp&&sp.remove();$("login").style.display="";$("lu").value=S.u;$("err").textContent=/Login yoki parol/.test(e.message)?e.message:"Ulanib bo'lmadi. Qayta urinib ko'ring"})}}
+  loadParts().then(j=>{if(!j)return;mergePart(j);cache();start();hideSp()}).catch(e=>{const sp=$("splash");sp&&sp.remove();$("login").style.display="";$("lu").value=S.u;$("err").textContent=/Login yoki parol/.test(e.message)?e.message:"Ulanib bo'lmadi. Qayta urinib ko'ring"})}}
 </script>
 <script>if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
 </body>
