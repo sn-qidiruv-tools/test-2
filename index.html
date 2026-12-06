@@ -385,40 +385,48 @@ nav button.on svg{animation:v4pop .55s var(--sp)}
 .af{flex-wrap:wrap;gap:8px}
 /* yuklash xatosi */
 .ldn.err{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--dg)}
-/* ===== v6: Bildirgi bo'limi ===== */
-body[data-t=bildirgi] .mapw{display:none}
-body[data-t=bildirgi] .side{width:100%}
-.bil{max-width:720px;margin:0 auto}
-.bh h2{font-size:28px;font-weight:700;letter-spacing:-.035em;margin:4px 6px 6px}
-.bh p{color:var(--dim);font-size:14px;line-height:1.45;margin:0 6px 16px}
-.bg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card.bg2{padding:16px 18px}
-.brow{position:relative;padding:16px 16px 14px 58px}
-.brow .bnum{position:absolute;left:14px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-weight:700;font-size:14px;transition:background .3s,color .3s}
-.brow.done .bnum{background:var(--bb);color:#fff}
-.brow .bfield{margin-bottom:10px}
-.brow label{display:block;margin-top:0}
-.brow input{margin:5px 0 4px}
-.bact{display:flex;gap:8px;margin-top:10px}
-.bact .bmap{flex:1}
-.bact .btn.sec{color:var(--tx)}
-.brow2{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
-.berr{color:var(--dg);font-size:14px;min-height:20px;margin:10px 6px 0;line-height:1.4}
-.berr.bok{color:var(--ok);font-weight:600}
-.bsend{width:100%;padding:16px;font-size:16px;margin-top:10px}
-@media(max-width:560px){.bg2{grid-template-columns:1fr}.brow .bg2{grid-template-columns:1fr 1fr}.card.bg2{padding:14px 16px}}
-.bov{position:fixed;inset:0;z-index:2500;display:none;flex-direction:column;background:var(--bg)}
-.bov.on{display:flex;animation:fd .3s both}
-.bt2{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 14px 10px}
-.bt2 b{flex:1;min-width:0;font-size:17px;font-weight:650;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#bmapEl{flex:1;min-height:200px;margin:0 12px;border-radius:28px;overflow:hidden;background:var(--s2)}
-.bb2{background:var(--pn);border-radius:28px;margin:10px 12px calc(12px + env(safe-area-inset-bottom));padding:14px;box-shadow:var(--shg)}
-#bst{font-size:14px;color:var(--dim);min-height:20px;margin:0 4px 10px;line-height:1.35}
-.bbtn{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.bbtn .btn{flex:1;min-width:84px}
-.bb2>.btn.go{width:100%;padding:15px;font-size:16px}
-.bab{background:#14181f;color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font:700 12px system-ui;box-shadow:0 2px 6px rgba(0,0,0,.4)}
-@media(min-width:900px){#bmapEl{margin:0 auto;width:min(960px,calc(100% - 24px))}.bb2,.bt2{width:min(960px,calc(100% - 24px));margin-left:auto;margin-right:auto}.bt2{padding-left:0;padding-right:0}.bb2{margin-bottom:16px}}
+/* ===== v7 ===== */
+/* dumaloq belgi tugmalar (filtr, KML) */
+.ci{width:46px;height:46px;padding:0!important;border-radius:50%!important;flex:none;display:inline-grid;place-items:center;position:relative;gap:0}
+.ci.s{width:40px;height:40px}
+.ci .bdg{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 5px;font-size:11px;font-weight:700;background:var(--bb);color:#fff;border-radius:99px;box-shadow:0 0 0 2px var(--bg)}
+.card .row .ci,.row .ci{flex:none!important;width:42px;height:42px;min-height:42px}
+/* baraban qoldig'i: 40% dan kam sarg'ish, 20% dan kam qizil */
+.pill.kritik{background:rgba(229,57,47,.13);color:var(--dg)}
+.pill.kritik{background:color-mix(in srgb,var(--dg) 14%,transparent)}
+.bar i.kritik{background:var(--dg)}.dc.kritik u{color:var(--dg)}.qn.kritik{color:var(--dg)}
+.card.tk{background:rgba(245,190,40,.18)}
+.card.tk{background:color-mix(in srgb,#f5b400 17%,var(--pn))}
+.card.tc{background:rgba(229,57,47,.15)}
+.card.tc{background:color-mix(in srgb,#e5392f 15%,var(--pn))}
+/* Ro'yxat tugmasi faqat Kabel bo'limidan o'tilganda */
+body[data-m="1"] #mb{display:none}
+body[data-m="1"][data-f="1"] #mb{display:flex}
+/* qorong'u/yorug' rejim almashinuvi animatsiyasi */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
+html.tt *,html.tt *::before,html.tt *::after{transition:background-color .5s ease,color .5s ease,border-color .5s ease,box-shadow .5s ease,fill .5s ease,stroke .5s ease!important}
+/* internet yo'q oynasi */
+.offl{position:fixed;inset:0;z-index:6000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(10,12,16,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.offl.on{display:flex;animation:v2f .3s both}
+.offc{background:var(--pn);border-radius:36px;padding:28px 24px 24px;max-width:360px;width:100%;text-align:center;box-shadow:var(--shg)}
+.offc .oi{width:64px;height:64px;border-radius:50%;background:rgba(229,57,47,.13);background:color-mix(in srgb,var(--dg) 14%,transparent);color:var(--dg);display:grid;place-items:center;margin:0 auto 14px}
+.offc h3{margin:0 0 8px;font-size:21px;letter-spacing:-.03em}
+.offc p{margin:0 0 18px;color:var(--dim);font-size:14.5px;line-height:1.45}
+.offc .btn{width:100%;padding:14px}
+/* kompyuter: chap yon menyu */
+nav .nsep{display:none}
+@media(min-width:900px){
+ #app{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ #app>header{grid-column:1/-1}
+ #app>nav{grid-column:1;grid-row:2;width:240px;margin:6px 0 16px 16px;padding:10px;flex-direction:column;align-self:stretch;gap:4px;border-radius:28px;background:var(--pn);box-shadow:none;border:0}
+ #app>main{grid-column:2;grid-row:2;min-width:0}
+ nav button{width:100%;justify-content:flex-start;padding:13px 16px;font-size:14px;border-radius:20px;gap:12px}
+ nav .nind{border-radius:20px}
+ nav .nsep{display:block;height:1px;background:var(--bd);margin:8px 10px}
+ nav .lo{margin-top:auto;color:var(--dg)}
+ #fab{left:624px}
+}
 </style>
 </head>
 <body data-t="baraban" data-m="0">
@@ -447,13 +455,12 @@ body[data-t=bildirgi] .side{width:100%}
 <div id="splash"><div class="mark sp-m" id="spm"></div><b style="font-size:22px;letter-spacing:-.02em">Kabel hisoboti</b><div class="sp-bar"><i></i></div><small class="mut">Ma'lumotlar yuklanmoqda...</small></div>
 <div id="menu" class="menu"></div>
 <div id="sy"></div>
-<div id="bov" class="bov"><div class="bt2"><button class="btn sec s" onclick="BIL.closeMap()">‹ Orqaga</button><b id="btl"></b></div><div id="bmapEl"></div>
- <div class="bb2"><div id="bst"></div><div class="bbtn"><button class="btn sec s" id="bDraw" onclick="BIL.draw()">Chizish</button><button class="btn sec s" id="bUndo" style="display:none" onclick="BIL.undo()">Qaytarish</button><button class="btn sec s" onclick="BIL.loc()">Joyim</button><button class="btn sec s" id="bLay" onclick="BIL.lay()">Sputnik</button></div><button class="btn go" onclick="BIL.done()">Tayyor</button></div></div>
+<div id="offl" class="offl"><div class="offc"><div class="oi" id="offi"></div><h3>Internet aloqasi yo'q</h3><p>Ilovadan foydalanish uchun internetga ulaning. Aloqa tiklangach ilova o'zi davom etadi.</p><button class="btn" onclick="retryNet()">Qayta tekshirish</button></div></div>
 <div id="toasts"></div>
 <script>
 const API="https://script.google.com/macros/s/AKfycbxf6t1ste_nj224GGKjQWZy6bqUhCMDUQ01TbFVlnYoc0CJ78kW-WCvOo39B4gBvRX9/exec";
 const LJS="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js",LCSS="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css";
-const IC={doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h5M9.5 15.5h5"/>',send:'<path d="M21 3 3 10.5l6.5 2.5L12 20z"/><path d="M9.5 13 21 3"/>',drum:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>',cable:'<path d="M3 17c4 0 4-10 9-10s5 10 9 10"/><circle cx="3" cy="17" r="1.4"/><circle cx="21" cy="17" r="1.4"/>',map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',plus:'<path d="M12 5v14M5 12h14"/>',loc:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',ref:'<path d="M20 11a8 8 0 0 0-14-4M4 4v4h4M4 13a8 8 0 0 0 14 4M20 20v-4h-4"/>',moon:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',pin:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',back:'<path d="M4 12a8 8 0 1 1 3 6M4 12V7M4 12h5"/>',panel:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',done:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/>',arr:'<path d="M15 6l-6 6 6 6"/>',sheet:'<path d="M5 3h14v18H5z"/><path d="M5 9h14M5 15h14M11 3v18"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',chev:'<path d="m6 9 6 6 6-6"/>',note:'<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',play:'<path d="M7 5v14l12-7z"/>',pause:'<path d="M8 5v14M16 5v14"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',route:'<circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h5a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h8"/>',ruler:'<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>'};
+const IC={pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',wifi:'<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M3 3l18 18"/>',drum:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>',cable:'<path d="M3 17c4 0 4-10 9-10s5 10 9 10"/><circle cx="3" cy="17" r="1.4"/><circle cx="21" cy="17" r="1.4"/>',map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',plus:'<path d="M12 5v14M5 12h14"/>',loc:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',ref:'<path d="M20 11a8 8 0 0 0-14-4M4 4v4h4M4 13a8 8 0 0 0 14 4M20 20v-4h-4"/>',moon:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',pin:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',back:'<path d="M4 12a8 8 0 1 1 3 6M4 12V7M4 12h5"/>',panel:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',done:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/>',arr:'<path d="M15 6l-6 6 6 6"/>',sheet:'<path d="M5 3h14v18H5z"/><path d="M5 9h14M5 15h14M11 3v18"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',chev:'<path d="m6 9 6 6 6-6"/>',note:'<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',play:'<path d="M7 5v14l12-7z"/>',pause:'<path d="M8 5v14M16 5v14"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',route:'<circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h5a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h8"/>',ruler:'<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>',filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>'};
 const ic=(n,s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
 const J=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
 let S=J("kb_s"),D=Object.assign({baraban:[],kabel:[],tuman:[],tarix:[],savat:[],tgerr:""},J("kb_d")||{}),Q=J("kb_q")||[],tab="baraban",mv=0,dr=null,drawing=false,ed=null,pts=[],hl=null,F={q:"",t:"",m:"",h:""},KF={q:"",t:"",b:"",u:"",from:"",to:""},HF={q:"",u:"",a:"",from:"",to:""},KL=200,TS=J("kb_ts")||"",finLoaded=false,TF="",OP=new Set(),meas=false,mp=[],map,layer,dlayer,ml,me,live,mapP,lastT="",running=false,need=false;
@@ -469,7 +476,12 @@ function fmt(s){s=String(s||"");if(/^\d{4}-\d\d-\d\dT/.test(s)){const c=fmt.c||(
 const nowS=()=>fmt(new Date().toISOString());
 function tsv(s){const m=fmt(s).match(/(\d+)\.(\d+)\.(\d+) (\d+):(\d+)/);return m?new Date(+m[3],m[2]-1,+m[1],+m[4],+m[5]):new Date(0)}
 function toast(m,t){const e=document.createElement("div");e.className="toast "+(t||"ok");e.textContent=m;$("toasts").appendChild(e);setTimeout(()=>e.remove(),3200)}
-async function api(action,x={}){const r=await fetch(API,{method:"POST",body:JSON.stringify({...x,action,u:S.u,p:S.p})});const t=await r.text();return{j:JSON.parse(t),t}}
+let apiDown=false;
+function netChk(){const e=$("offl");if(e)e.classList.toggle("on",!navigator.onLine||apiDown)}
+function netDown(v){if(apiDown!==v){apiDown=v;netChk()}}
+function retryNet(){apiDown=false;netChk();if(navigator.onLine&&S)refresh(true)}
+addEventListener("offline",netChk);addEventListener("online",()=>{apiDown=false;netChk();if(S&&!document.hidden)refresh()});
+async function api(action,x={}){let r,t;try{r=await fetch(API,{method:"POST",body:JSON.stringify({...x,action,u:S.u,p:S.p})});t=await r.text()}catch(e){netDown(true);throw e}netDown(false);return{j:JSON.parse(t),t}}
 function cache(){S.rol=D.rol||S.rol;try{localStorage.setItem("kb_s",JSON.stringify(S));{const ac=D.baraban.filter(b=>!isFin(b)),ids=new Set(ac.map(b=>b.id));localStorage.setItem("kb_d",JSON.stringify({baraban:ac,kabel:D.kabel.filter(l=>ids.has(l.baraban)),tuman:D.tuman,names:D.names}))}}catch(e){}}
 function mergePart(j){
  Object.assign(D,{rol:j.rol,ism:j.ism,names:j.names,tuman:j.tuman});
@@ -511,7 +523,7 @@ function apply(a,x){
  else if(a=="delTarix")D.tarix=x.all?[]:D.tarix.filter(h=>!x.ids.includes(h.id));
  else if(a=="purge"||a=="restore")D.savat=D.savat.filter(s=>s.id!=x.id);
  rc()}
-function enq(a,x,msg){if(a!="restore")apply(a,x);else need=true;Q.push({a,x});sv();cache();render();if(msg)toast(msg);run()}
+function enq(a,x,msg){if(!navigator.onLine||apiDown){toast("Internet yo'q: amal bajarilmadi","err");return}if(a!="restore")apply(a,x);else need=true;Q.push({a,x});sv();cache();render();if(msg)toast(msg);run()}
 function modal(title,body,ok,fn,cf,cl){
  const o=document.createElement("div");o.className="ov";
  o.innerHTML=`<div class="modal"><h3>${title}</h3>${body}<div class="ma"><button class="btn sec" data-c>${cl||"Bekor"}</button>${ok?`<button class="btn" data-ok>${ok}</button>`:""}</div></div>`;
@@ -526,7 +538,7 @@ async function doLogin(){
 let pollId=null,ep=0;
 function logout(force){
  if(!force&&Q.length)return modal("Chiqishni tasdiqlang",`<p class="mut sm">Hali yuborilmagan ${Q.length} ta amal bor. Internet bo'lmasa ular yo'qoladi. Baribir chiqasizmi?</p>`,"Chiqish",()=>{logout(true)});
- ep++;running=false;need=false;finBusy=false;finErr="";finTry=0;closeMenu();["kb_s","kb_d","kb_q","kb_g","kb_draft","kb_ts","kb_bild"].forEach(k=>localStorage.removeItem(k));
+ ep++;running=false;need=false;finBusy=false;finErr="";finTry=0;closeMenu();["kb_s","kb_d","kb_q","kb_g","kb_draft","kb_ts"].forEach(k=>localStorage.removeItem(k));
  clearInterval(pollId);stopAuto();drawing=false;ed=null;pts=[];meas=false;hl=null;mv=0;
  S=null;Q=[];TS="";finLoaded=false;D={baraban:[],kabel:[],tuman:[],tarix:[],savat:[],tgerr:""};for(const k in G)delete G[k];lastV=fullV=null;
  ["app","dbar","mbar"].forEach(i=>$(i).style.display="none");const sp=$("splash");sp&&sp.remove();
@@ -542,15 +554,23 @@ const thLabel=()=>{$("mth").querySelector("span").textContent=document.documentE
 function toggleMenu(e){e.stopPropagation();$("menu").classList.toggle("show")}
 function closeMenu(){$("menu").classList.remove("show")}
 document.addEventListener("click",e=>{if(!e.target.closest("#menu"))closeMenu()});
-function theme(){const t=document.documentElement.dataset.theme=="dark"?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("kb_theme",t)}catch(e){}{const m=document.querySelector('meta[name=theme-color]');m&&m.setAttribute("content",t=="dark"?"#0e1521":"#ffffff")}}
-$("lm").innerHTML=ic("drum",24);
+let TP={x:innerWidth-40,y:50};addEventListener("pointerdown",e=>{TP={x:e.clientX,y:e.clientY}},true);
+function theme(){
+ const root=document.documentElement,t=root.dataset.theme=="dark"?"light":"dark";
+ const apply=()=>{root.dataset.theme=t;try{localStorage.setItem("kb_theme",t)}catch(e){}{const m=document.querySelector('meta[name=theme-color]');m&&m.setAttribute("content",t=="dark"?"#0e1521":"#ffffff")}try{thLabel()}catch(e){}};
+ if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  const x=TP.x,y=TP.y,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  const vt=document.startViewTransition(apply);
+  vt.ready.then(()=>root.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+r+"px at "+x+"px "+y+"px)"]},{duration:650,easing:"cubic-bezier(.22,.9,.3,1)",pseudoElement:"::view-transition-new(root)"})).catch(()=>{});
+ }else{root.classList.add("tt");apply();setTimeout(()=>root.classList.remove("tt"),650)}}
+$("lm").innerHTML=ic("drum",24);$("offi").innerHTML=ic("wifi",30);netChk();
 function start(){
  $("login").style.display="none";$("ld").style.display="none";$("app").style.display="flex";
  $("who").textContent=nm(S.u)+" · "+(adm()?"admin":"xodim");
  if(isDesk()){$("au").style.display="none";$("gq").style.display="none"}$("ud1").innerHTML=ic("undo",15);$("ud2").innerHTML=ic("undo",15);$("au").innerHTML=ic("play",13)+" Avto";$("hm").innerHTML=ic("drum",20);$("rf").innerHTML=ic("ref");$("mn").innerHTML=ic("menu");buildMenu();$("gps").innerHTML=ic("loc",18)+"Joyim";$("rl").innerHTML=ic("ruler",18)+"O'lchash";$("fab").innerHTML=ic("plus",26);$("mb").innerHTML=ic("arr",16)+"Ro'yxat";
  tab=adm()&&innerWidth>=900?"panel":"baraban";
- delete $("nav").dataset.i;$("nav").innerHTML='<i class="nind"></i>'+[["panel","panel","Panel","do",1],["baraban","drum","Baraban","",0],["kabel","cable","Kabel","",0],["bildirgi","doc","Bildirgi","",0],["xarita","map","Xarita","mo",0]].filter(n=>!n[4]||adm()).map(n=>`<button data-t="${n[0]}" class="${n[3]}">${ic(n[1],21)}<span>${n[2]}</span></button>`).join("");
- document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>nv(b.dataset.t));
+ delete $("nav").dataset.i;$("nav").innerHTML='<i class="nind"></i>'+[["panel","panel","Panel","do",1],["baraban","drum","Baraban","",0],["kabel","cable","Kabel","",0],["xarita","map","Xarita","mo",0],["-"],["tugagan","done","Tugagan barabanlar","do",0],["savat","trash","Savat","do",0],["tarix","clock","Amallar tarixi","do",1]].filter(n=>n[0]=="-"||!n[4]||adm()).map(n=>n[0]=="-"?'<i class="nsep"></i>':`<button data-t="${n[0]}" class="${n[3]}">${ic(n[1],21)}<span>${n[2]}</span></button>`).join("")+`<button data-t="logout" class="do lo">${ic("out",21)}<span>Chiqish</span></button>`;
+ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>b.dataset.t=="logout"?logout():nv(b.dataset.t));
  $("lg").innerHTML=Object.entries(TC).map(([k,c])=>`<span><i style="background:${c}"></i>${k.replace(" tuman","")}</span>`).join("");render(true);if(innerWidth>=900)setTimeout(needMap,250);resumeDraft();
  if(Q.length)run();clearInterval(pollId);pollId=setInterval(()=>{if(!document.hidden&&!drawing&&!Q.length&&!document.querySelector(".ov")&&!(document.activeElement&&document.activeElement.tagName=="INPUT"))refresh()},45000)}
 function needMap(){
@@ -567,17 +587,18 @@ function needMap(){
    paint();res()};
   document.body.appendChild(s)})}
 function onMap(fn){needMap().then(()=>setTimeout(()=>{map.invalidateSize();fn()},70))}
-function nv(t){if(t=="xarita"){mv=1;onMap(()=>{});render();return}
+function nv(t){if(t=="xarita"){mv=1;fromK=false;onMap(()=>{});render();return}
  if(drawing)return toast("Avval chizishni tugating yoki bekor qiling","err");
  tab=t;mv=0;hl=null;if(t!="tarix"){TSm=false;TSel.clear()}render(true);if(!finLoaded&&(t=="tugagan"||t=="kabel")){finTry=0;loadFin()}if(["tarix","savat","panel"].includes(t))refresh();if(innerWidth>=900)onMap(()=>{})}
-function backList(){mv=0;hl=null;render();paint()}
-const st=b=>isFin(b)?["Tugagan","tugagan"]:b.left<=b.metr*.1?["Kam qoldi","kam"]:["Yetarli","ok"];
+let fromK=false;
+function backList(){mv=0;hl=null;fromK=false;render();paint()}
+const st=b=>{if(isFin(b))return["Tugagan","tugagan"];const p=b.left/b.metr;return p<.2?["Juda kam","kritik"]:p<.4?["Kam qoldi","kam"]:["Yetarli","ok"]};
 function render(anim){
- document.body.dataset.t=tab;document.body.dataset.m=mv?1:0;
+ document.body.dataset.t=tab;document.body.dataset.m=mv?1:0;document.body.dataset.f=fromK?1:0;
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==(mv?"xarita":tab)));updNav();
  $("fab").style.display=tab=="baraban"&&adm()&&!mv?"flex":"none";$("mn").classList.toggle("on",["tugagan","savat","tarix"].includes(tab)&&!mv);document.querySelectorAll("#menu .mi[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));
  const s=$("side");s.classList.remove("ani");if(anim){void s.offsetWidth;s.classList.add("ani")}
- ({baraban:vBar,kabel:vKab,tugagan:vTug,tarix:vTar,savat:vSav,panel:vPan,bildirgi:vBil}[tab])(s);{const nT=s.querySelector(".tseg");nT&&updTseg(nT,false)}paint();if(anim)cu(s)}
+ ({baraban:vBar,kabel:vKab,tugagan:vTug,tarix:vTar,savat:vSav,panel:vPan}[tab])(s);{const nT=s.querySelector(".tseg");nT&&updTseg(nT,false)}paint();if(anim)cu(s)}
 function cu(root){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;root.querySelectorAll(".qn,.kpi b,.sum b").forEach(e=>{const n=e.firstChild;if(!n||n.nodeType!==3)return;const t=n.nodeValue,v=parseInt(t,10);if(!/^\s*\d+\s*$/.test(t)||!(v>0)||v>1e7)return;const t0=performance.now(),f=now=>{const r=Math.min(1,(now-t0)/700);n.nodeValue=String(Math.round(v*(1-Math.pow(1-r,3))));if(r<1&&n.isConnected)requestAnimationFrame(f);else n.nodeValue=t};requestAnimationFrame(f)})}
 const opt=(a,v,all)=>`<option value="">${all}</option>`+a.map(x=>`<option ${v==x?"selected":""}>${esc(x)}</option>`).join("");
 const stat=(n,l)=>`<div><b>${n}</b><span>${l}</span></div>`;
@@ -635,17 +656,14 @@ function goDrum(id){
  const side=$("side"),el=side&&side.querySelector('#lst .card[data-id="'+id+'"]');
  if(!el){if(!goDrum.r){goDrum.r=1;F={q:"",t:"",m:"",h:""};render();setTimeout(()=>{goDrum.r=0;goDrum(id)},90)}return}
  const bt=$("bt"),off=(bt?bt.offsetHeight:0)+6,top=Math.max(0,el.getBoundingClientRect().top-side.getBoundingClientRect().top+side.scrollTop-off),at=Math.abs(side.scrollTop-top)<8;
- const pulse=()=>{el.classList.remove("pp");void el.offsetWidth;el.classList.add("pp");setTimeout(()=>el.classList.remove("pp"),950)};
- if(at){pulse();return}
- side.scrollTo({top,behavior:"smooth"});
- let last=-1,n=0;const t0=performance.now(),f=()=>{const y=side.scrollTop;n=Math.abs(y-last)<1?n+1:0;last=y;if(n>=6||performance.now()-t0>1800)pulse();else requestAnimationFrame(f)};requestAnimationFrame(f)}
+ if(!at)side.scrollTo({top,behavior:"smooth"})}
 function vBar(s){const n=nF({m:F.m,h:F.h,t:ts()});
- s.innerHTML=`<div class="srch"><input placeholder="Qidirish: raqam yoki marka" value="${esc(F.q)}" oninput="F.q=this.value;listD()"><button class="btn sec" onclick="openF('b')">${ic("filter",16)}Filtr${badge(n)}</button></div>${tflag()}<div id="bt">${barTop()}</div><div id="lst" class="bl"></div>`;list()}
+ s.innerHTML=`<div class="srch"><input placeholder="Qidirish: raqam yoki marka" value="${esc(F.q)}" oninput="F.q=this.value;listD()"><button class="btn sec ci" title="Filtr" aria-label="Filtr" onclick="openF('b')">${ic("filter",19)}${badge(n)}</button></div>${tflag()}<div id="bt">${barTop()}</div><div id="lst" class="bl"></div>`;list()}
 const ho=(a,v)=>a.map(o=>`<option value="${o[0]}" ${v==o[0]?"selected":""}>${o[1]}</option>`).join("");
 function openF(k){
  if(k=="t"){modal("Filtr",tChips()+`<button type="button" class="btn dng s" onclick="clrF('t')">Hammasini tozalash</button>`,"Qo'llash",o=>{setT(gt(o));render()});return}
  if(k=="b"){const A=D.baraban.filter(b=>!isFin(b));
-  modal("Filtr",`${tChips()}<label>Marka<select name="m">${opt([...new Set(A.map(b=>b.marka))],F.m,"Barchasi")}</select></label><label>Holat<select name="h">${ho([["","Barchasi"],["ok","Yetarli"],["kam","Kam qoldi"]],F.h)}</select></label><button type="button" class="btn dng s" onclick="clrF('b')">Hammasini tozalash</button>`,"Qo'llash",o=>{setT(gt(o));F.m=val(o,"m");F.h=val(o,"h");render()})}
+  modal("Filtr",`${tChips()}<label>Marka<select name="m">${opt([...new Set(A.map(b=>b.marka))],F.m,"Barchasi")}</select></label><label>Holat<select name="h">${ho([["","Barchasi"],["ok","Yetarli"],["kam","Kam qoldi (40% dan kam)"],["kritik","Juda kam (20% dan kam)"]],F.h)}</select></label><button type="button" class="btn dng s" onclick="clrF('b')">Hammasini tozalash</button>`,"Qo'llash",o=>{setT(gt(o));F.m=val(o,"m");F.h=val(o,"h");render()})}
  else{modal("Filtr",`${tChips()}<label>Baraban<select name="b">${ho([["","Barchasi"]].concat(D.baraban.map(b=>[b.id,"№"+b.raqam+" "+b.marka])),KF.b)}</select></label><label>Xodim<select name="u">${ho([["","Barchasi"]].concat([...new Set(D.kabel.map(l=>l.kim))].map(u=>[u,nm(u)])),KF.u)}</select></label><div class="flt"><label>Boshlanish sanasi<input type="date" name="f" value="${KF.from}"></label><label>Tugash sanasi<input type="date" name="g" value="${KF.to}"></label></div><button type="button" class="btn dng s" onclick="clrF('k')">Hammasini tozalash</button>`,"Qo'llash",o=>{setT(gt(o));KF.b=val(o,"b");KF.u=val(o,"u");KF.from=val(o,"f");KF.to=val(o,"g");render()})}}
 const dmy=x=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(x||"");return m?m[3]+"."+m[2]+"."+m[1]:""};
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -654,12 +672,12 @@ const kRange=n=>{if(!n)return["",""];const t=todayY(),p=t.split("-").map(Number)
 function kPreset(n){const r=kRange(n);KF.from=r[0];KF.to=r[1];render()}
 function clrK(k){if(k=="t")setT("");else if(k=="d"){KF.from="";KF.to=""}else KF[k]="";render()}
 function kflags(){
- const cur=KF.from+"|"+KF.to,act=[0,1,7,30].find(n=>kRange(n).join("|")==cur),custom=(KF.from||KF.to)&&act===undefined,
-  dq=`<div class="dq"><span class="dql">Sana</span>${[[0,"Hammasi"],[1,"Bugun"],[7,"7 kun"],[30,"30 kun"]].map(a=>`<button class="${act===a[0]?"on":""}" onclick="kPreset(${a[0]})">${a[1]}</button>`).join("")}<button class="${custom?"on":""}" onclick="openF('k')">${custom?(dmy(KF.from)||"...")+" – "+(dmy(KF.to)||"..."):"Oraliq..."}</button></div>`,ch=[];
+ const ch=[];
  if(ts())ch.push([TC[ts()]||"#64748b",ts(),"t"]);
  if(KF.b){const b=D.baraban.find(x=>x.id==KF.b);ch.push(["var(--bl)","Baraban "+(b?"№"+b.raqam+" "+b.marka:""),"b"])}
  if(KF.u)ch.push(["var(--bl)","Xodim: "+nm(KF.u),"u"]);
- return dq+(ch.length?`<div class="af">${ch.map(c=>`<button class="fchip" style="--c:${c[0]}" onclick="clrK('${c[2]}')"><i></i>${esc(c[1])}<b>×</b></button>`).join("")}</div>`:"")}
+ if(KF.from||KF.to)ch.push(["var(--bl)","Sana: "+(dmy(KF.from)||"...")+" – "+(dmy(KF.to)||"..."),"d"]);
+ return ch.length?`<div class="af">${ch.map(c=>`<button class="fchip" style="--c:${c[0]}" onclick="clrK('${c[2]}')"><i></i>${esc(c[1])}<b>×</b></button>`).join("")}</div>`:""}
 function clrF(k){if(k!="h")setT("");if(k=="b")F={q:F.q,t:"",m:"",h:""};else if(k=="h")HF={q:HF.q,u:"",a:"",from:"",to:""};else KF={q:KF.q,t:"",b:"",u:"",from:"",to:""};const o=document.querySelector(".ov");o&&o.remove();render()}
 function list(){
  const q=F.q.toLowerCase(),A=D.baraban.filter(b=>!isFin(b)&&(!q||(b.raqam+" "+b.marka).toLowerCase().includes(q))&&(!ts()||b.tuman==ts())&&(!F.m||b.marka==F.m)&&(!F.h||st(b)[1]==F.h));
@@ -670,21 +688,21 @@ function finLine(b){const t=finT(b);if(!t)return"";let d="";if(b.sana){const n=M
 const togg=(id,btn)=>{const c=btn.closest(".card"),o=!c.classList.contains("open");c.classList.toggle("open",o);o?OP.add(id):OP.delete(id);btn.querySelector("span").textContent=o?"Yopish":"Batafsil"};
 function card(b,fin){
  const s=st(b),pct=Math.max(0,Math.min(100,b.left/b.metr*100)),o=OP.has(b.id);
- return `<div class="card ${adm()?"hx2":""} ${o?"open":""}${b.id==NEWC?" nw":""}" data-id="${b.id}"><div class="top"><span class="dot" style="background:${col(b.id)}"></span><span class="mk">${esc(b.marka)}</span>${fin?`<span class="pill ${s[1]}">${s[0]}</span>`:""}</div>${fin?`<div class="mut sm">№${esc(b.raqam)} · ${esc(b.tuman)}</div>${finLine(b)}`:""}
- <div class="qr"><b class="qn ${s[1]}">${fm(b.left)}<small>m qoldi</small></b><div class="qb"><div class="bar"><i class="${s[1]}" style="width:${pct}%"></i></div>${fin?`<span>jami ${fm(b.metr)} m</span>`:""}</div></div>
+ return `<div class="card ${adm()?"hx2":""} ${o?"open":""}${b.id==NEWC?" nw":""}${s[1]=="kam"?" tk":s[1]=="kritik"?" tc":""}" data-id="${b.id}"><div class="top"><span class="dot" style="background:${col(b.id)}"></span><span class="mk">${esc(b.marka)}</span>${fin?`<span class="pill ${s[1]}">${s[0]}</span>`:""}</div>${fin?`<div class="mut sm">№${esc(b.raqam)} · ${esc(b.tuman)}</div>${finLine(b)}`:""}
+ <div class="qr"><b class="qn ${s[1]}">${fm(b.left)}<small>metr qoldi</small></b><div class="qb"><div class="bar"><i class="${s[1]}" style="width:${pct}%"></i></div>${fin?`<span>jami ${fm(b.metr)} m</span>`:""}</div></div>
  <div class="row">${fin?"":`<button class="btn s go" onclick="draw('${b.id}')">${ic("route",15)}Chizishni boshlash</button>`}<button class="btn sec s tg" title="Batafsil" aria-label="Batafsil" onclick="togg('${b.id}',this)">${ic("chev",15)}<span>${o?"Yopish":"Batafsil"}</span></button></div>
  <div class="dtw"><div><div class="dt sm">${fin?"":`<div class="dh"><span class="pill ${s[1]}">${s[0]}</span><b>№${esc(b.raqam)}</b><span class="mut">${esc(b.tuman)}</span></div>`}<div>Ishlatildi: <b>${fm(b.used)} m</b> · Jami: <b>${fm(b.metr)} m</b></div><div class="mut">Qo'shilgan: ${b.sana?fmt(b.sana):"—"}</div>${b.izoh?`<div>${ii("note")} ${esc(b.izoh)}</div>`:""}<div class="row"><button class="btn sec s" onclick="showL('${b.id}')">${ic("cable",15)}Kabellar (${nk(b.id)})</button></div></div></div></div>
  ${adm()?`<div class="acts"><button class="btn sec" title="Tahrirlash" aria-label="Tahrirlash" onclick="editD('${b.id}')">${ic("edit",16)}</button><button class="btn dng" title="O'chirish" aria-label="O'chirish" onclick="delD('${b.id}')">${ic("trash",16)}</button></div>`:""}</div>`}
 function vTug(s){
  const A=D.baraban.filter(b=>isFin(b)&&(!ts()||b.tuman==ts()));
- s.innerHTML=ldn()+`<div class="srch"><input placeholder="Qidirish: raqam yoki marka" value="${esc(TF)}" oninput="TF=this.value;tugD()"><button class="btn sec" onclick="openF('t')">${ic("filter",16)}Filtr${badge(nF({t:ts()}))}</button></div>${tflag()}<p class="mut sm" style="margin:0 6px 12px">Kabeli to'liq ishlatilgan barabanlar<span id="tgc"></span>.</p><div id="lst"></div>`;tug()}
+ s.innerHTML=ldn()+`<div class="srch"><input placeholder="Qidirish: raqam yoki marka" value="${esc(TF)}" oninput="TF=this.value;tugD()"><button class="btn sec ci" title="Filtr" aria-label="Filtr" onclick="openF('t')">${ic("filter",19)}${badge(nF({t:ts()}))}</button></div>${tflag()}<p class="mut sm" style="margin:0 6px 12px">Kabeli to'liq ishlatilgan barabanlar<span id="tgc"></span>.</p><div id="lst"></div>`;tug()}
 function tug(){const q=TF.toLowerCase(),A=D.baraban.filter(b=>isFin(b)&&(!ts()||b.tuman==ts())&&(!q||(b.raqam+" "+b.marka).toLowerCase().includes(q))).sort((a,b)=>tsv(finT(b))-tsv(finT(a)));
  {const tc=$("tgc");tc&&(tc.textContent=finLoaded?" ("+A.length+" ta)":"")}$("lst").innerHTML=A.map(b=>card(b,1)).join("")||(finLoaded?'<p class="mut">Tugagan baraban yo\'q</p>':finErr?"":'<div class="sk"></div><div class="sk"></div>')}
 function showL(id){KF={q:"",t:"",b:id,u:"",from:"",to:""};nv("kabel")}
 const can=l=>adm()||l.kim==S.u,lbtn=id=>`<button class="btn sec s" onclick="event.stopPropagation();startEdit('${id}')">${ic("edit",15)}</button><button class="btn dng s" onclick="event.stopPropagation();delL('${id}')">${ic("trash",15)}</button>`;
 function vKab(s){
  const n=nF({b:KF.b,u:KF.u,f:KF.from,z:KF.to,t:ts()});
- s.innerHTML=ldn()+`<div class="sum" id="ks" style="grid-template-columns:repeat(3,1fr)"></div><div class="srch"><input placeholder="Qidirish: baraban, xodim, joy" value="${esc(KF.q)}" oninput="KF.q=this.value;kabD()"><button class="btn sec" onclick="openF('k')">${ic("filter",16)}Filtr${badge(n)}</button></div>${kflags()}<div class="row" style="margin:0 0 10px"><button class="btn sec s" onclick="exportKmlAll()">KML Telegramga yuborish</button></div><div id="lst"></div>`;kabellar()}
+ s.innerHTML=ldn()+`<div class="sum" id="ks" style="grid-template-columns:repeat(3,1fr)"></div><div class="srch"><input placeholder="Qidirish: baraban, xodim, joy" value="${esc(KF.q)}" oninput="KF.q=this.value;kabD()"><button class="btn sec ci" title="Filtr" aria-label="Filtr" onclick="openF('k')">${ic("filter",19)}${badge(n)}</button><button class="btn sec ci" title="KML Telegramga yuborish" aria-label="KML Telegramga yuborish" onclick="exportKmlAll()">${ic("pin",19)}</button></div>${kflags()}<div id="lst"></div>`;kabellar()}
 function kfil(){
  const q=KF.q.toLowerCase(),a=KF.from?new Date(KF.from+"T00:00:00"):0,z=KF.to?new Date(KF.to+"T23:59:59"):0;
  return D.kabel.slice().reverse().filter(l=>{const b=bd(l.baraban),t=tsv(l.vaqt);return(!ts()||b.tuman==ts())&&(!KF.u||l.kim==KF.u)&&(!KF.b||l.baraban==KF.b)&&(!a||t>=a)&&(!z||t<=z)&&(!q||[b.raqam,b.marka,b.tuman,l.kim,nm(l.kim),l.izoh].join(" ").toLowerCase().includes(q))})}
@@ -695,10 +713,10 @@ function kabellar(){
   return `<div class="card kc ${c?"hx2":""}" style="--c:${col(l.baraban)}"><div class="top"><span class="mk">${esc(b.marka)}</span><b style="margin-left:auto">${fm(l.metr)} m</b></div>
   <div class="adr ${l.izoh?"":"e"}">${l.izoh?ii("pin")+" "+esc(l.izoh):"Manzil kiritilmagan"}</div>
   <div class="mut sm">№${esc(b.raqam)} · ${esc(b.tuman)} · ${fmt(l.vaqt)} · ${esc(nm(l.kim))}</div><div class="mut sm">A: ${cc(l.a)} · B: ${cc(l.b)}</div>
-  <div class="row"><button class="btn s" onclick="viewLine('${l.id}')">${ic("map",15)}Xaritada ko'rish</button><button class="btn sec s" onclick="exportKml('${l.id}')">KML</button></div>
+  <div class="row"><button class="btn s" onclick="viewLine('${l.id}')">${ic("map",15)}Xaritada ko'rish</button><button class="btn sec ci s" title="KML" aria-label="KML" onclick="exportKml('${l.id}')">${ic("pin",17)}</button></div>
   ${c?`<div class="acts"><button class="btn sec" title="Tahrirlash" aria-label="Tahrirlash" onclick="startEdit('${l.id}')">${ic("edit",16)}</button><button class="btn dng" title="O'chirish" aria-label="O'chirish" onclick="delL('${l.id}')">${ic("trash",16)}</button></div>`:""}</div>`}).join("")+(A.length>KL?`<button class="btn sec" style="width:100%;margin-bottom:10px" onclick="KL+=200;kabellar()">Yana ko'rsatish (${A.length-KL} ta qoldi)</button>`:"")||'<p class="mut">Kabel topilmadi</p>'}
 let TSm=false,TSel=new Set();
-function vTar(s){const n=nF({u:HF.u,a:HF.a,f:HF.from,z:HF.to}),sm=TSm&&adm();s.innerHTML=(D.tgerr?`<div class="warn"><b>Telegram xatosi:</b> ${esc(D.tgerr)}</div>`:"")+`<div class="srch"><input placeholder="Qidirish: xodim, amal, baraban..." value="${esc(HF.q)}" oninput="HF.q=this.value;tarD()"><button class="btn sec" onclick="openFH()">${ic("filter",16)}Filtr${badge(n)}</button></div>`+(adm()?`<div class="hb"${sm?' style="display:none"':""}><button class="btn sec s" onclick="tMode(1)">${ic("done",15)}Tanlash</button><button class="btn dng s" onclick="delTAll()">${ic("trash",15)}Filtrdagi yozuvlarni o'chirish</button></div><div class="tbar" id="tbar"${sm?"":' style="display:none"'}><b id="tcnt"></b><button class="btn sec s" onclick="tAll()">Hammasi</button><button class="btn dng s" id="tdel" onclick="tDel()">${ic("trash",15)}O'chirish</button><button class="btn sec s" onclick="tMode(0)">Bekor</button></div>`:"")+`<div id="lst"></div>`;tarix()}
+function vTar(s){const n=nF({u:HF.u,a:HF.a,f:HF.from,z:HF.to}),sm=TSm&&adm();s.innerHTML=(D.tgerr?`<div class="warn"><b>Telegram xatosi:</b> ${esc(D.tgerr)}</div>`:"")+`<div class="srch"><input placeholder="Qidirish: xodim, amal, baraban..." value="${esc(HF.q)}" oninput="HF.q=this.value;tarD()"><button class="btn sec ci" title="Filtr" aria-label="Filtr" onclick="openFH()">${ic("filter",19)}${badge(n)}</button></div>`+(adm()?`<div class="hb"${sm?' style="display:none"':""}><button class="btn sec s" onclick="tMode(1)">${ic("done",15)}Tanlash</button><button class="btn dng s" onclick="delTAll()">${ic("trash",15)}Filtrdagi yozuvlarni o'chirish</button></div><div class="tbar" id="tbar"${sm?"":' style="display:none"'}><b id="tcnt"></b><button class="btn sec s" onclick="tAll()">Hammasi</button><button class="btn dng s" id="tdel" onclick="tDel()">${ic("trash",15)}O'chirish</button><button class="btn sec s" onclick="tMode(0)">Bekor</button></div>`:"")+`<div id="lst"></div>`;tarix()}
 function tfil(){
  const q=HF.q.toLowerCase(),a=HF.from?new Date(HF.from+"T00:00:00"):0,z=HF.to?new Date(HF.to+"T23:59:59"):0;
  return D.tarix.filter(h=>{const t=tsv(h.vaqt);return(!HF.u||h.kim==HF.u)&&(!HF.a||h.amal==HF.a)&&(!a||t>=a)&&(!z||t<=z)&&(!q||(Object.values(h).join(" ")+" "+nm(h.kim)).toLowerCase().includes(q))})}
@@ -741,7 +759,7 @@ function vPan(s){
  <div class="card wide"><div class="h">Oxirgi 14 kun (kunlik metr)</div><div class="cols">${days.map(k=>`<div class="col" title="${k}: ${fm(dm[k]||0)} m"><span>${fm(dm[k]||0)||""}</span><i style="height:${(dm[k]||0)/mxd*80}%"></i><span>${k.slice(0,5)}</span></div>`).join("")}</div></div>
  <div class="card"><div class="h">Kam qolgan barabanlar</div>${low.map(b=>`<div class="ev"><b>№${esc(b.raqam)}</b> ${esc(b.marka)} · ${esc(b.tuman)} <b style="float:right;color:var(--wr)">${fm(b.left)} m</b></div>`).join("")||'<p class="mut sm">Hammasi yetarli</p>'}</div>
  <div class="card"><div class="h">So'nggi amallar</div>${D.tarix.slice(0,8).map(h=>`<div class="ev"><span class="mut">${fmt(h.vaqt)} · ${esc(nm(h.kim))}</span><br><b>${esc(h.amal)}</b> ${esc(h.tafsilot)}</div>`).join("")||'<p class="mut sm">Yuklanmoqda...</p>'}</div></div>`}
-function viewLine(id){hl=id;mv=1;render();onMap(async()=>{await needGeo([id]);paint();const P=G[id];if(P)map.fitBounds(P,{padding:[50,50],maxZoom:18})})}
+function viewLine(id){hl=id;mv=1;fromK=true;render();onMap(async()=>{await needGeo([id]);paint();const P=G[id];if(P)map.fitBounds(P,{padding:[50,50],maxZoom:18})})}
 const dform=b=>`<label>Baraban raqami<input name="r" value="${esc(b?.raqam)}"></label><label>Marka</label><div class="pf"><span>OTAK-</span><input name="m" placeholder="6, 8, 12" value="${esc(b?b.marka.replace(/^OTAK-/i,""):"")}"></div><label>Kabel uzunligi (metr)<input name="l" type="number" min="1" step="1" value="${b?fm(b.metr):""}"></label><label>Tuman<select name="t">${D.tuman.map(t=>`<option ${b&&b.tuman==t?"selected":""}>${esc(t)}</option>`).join("")}</select></label><label>Izoh (ixtiyoriy)<input name="z" value="${esc(b?.izoh)}"></label>`;
 function dget(o,b){const r=val(o,"r"),mv=val(o,"m"),m=Math.round(Number(val(o,"l")));if(!r||!mv||!(m>0)){toast("Raqam, marka va metrni kiriting","err");return null}if(b&&m<fm(b.used)){toast("Metr ishlatilgan "+fm(b.used)+" m dan kam bo'lmasin","err");return null}return{raqam:r,marka:/^[A-Za-z]/.test(mv)?mv:"OTAK-"+mv,metr:m,tuman:val(o,"t"),izoh:val(o,"z")}}
 function addD(){modal("Yangi baraban",dform(),"Qo'shish",o=>{const x=dget(o);if(!x)return false;{const nid=uid();NEWC=nid;enq("addDrum",{id:nid,...x},"Baraban qo'shildi");NEWC=null;setTimeout(()=>{const e=document.querySelector(".card.nw");e&&e.scrollIntoView({behavior:"smooth",block:"center"})},80)}})}
@@ -757,7 +775,7 @@ function info(l){
  <div>${ii("ruler")} Uzunlik: <b>${fm(l.metr)} m</b>${l.avto?` (xaritadan: ${fm(l.avto)} m)`:""}</div><div>${ii("user")} Xodim: ${esc(nm(l.kim))}</div><div>${ii("clock")} ${fmt(l.vaqt)}</div>${l.izoh?`<div>${ii("pin")} Manzil: ${esc(l.izoh)}</div>`:""}
  <div><span class="ab">A</span> <a href="${mp(A)}" target="_blank" rel="noopener">${cc(A)}</a></div><div><span class="ab">B</span> <a href="${mp(B)}" target="_blank" rel="noopener">${cc(B)}</a></div><hr>
  <div>${ii("drum")} Barabanda: jami ${fm(b.metr)} m, qoldi <b>${fm(b.left)} m</b>${b.izoh?`<br>${ii("note")} ${esc(b.izoh)}`:""}</div>
- <div class="row"><button class="btn sec s" onclick="exportKml('${l.id}')">KML</button>${can(l)?`<button class="btn sec s" onclick="startEdit('${l.id}')">Tahrirlash</button><button class="btn dng s" onclick="delL('${l.id}')">O'chirish</button>`:""}</div></div>`}
+ <div class="row"><button class="btn sec ci s" title="KML" aria-label="KML" onclick="exportKml('${l.id}')">${ic("pin",17)}</button>${can(l)?`<button class="btn sec s" onclick="startEdit('${l.id}')">Tahrirlash</button><button class="btn dng s" onclick="delL('${l.id}')">O'chirish</button>`:""}</div></div>`}
 const MAXK=300;
 function visK(){
  let A,cut=false;
@@ -933,248 +951,6 @@ function locate(){
  if(!navigator.geolocation)return toast("Brauzer joylashuvni aniqlay olmaydi","err");
  onMap(()=>navigator.geolocation.getCurrentPosition(p=>{const c=[p.coords.latitude,p.coords.longitude];map.setView(c,17);showMe(c,p.coords.accuracy)},
  ()=>toast("Joylashuvni aniqlab bo'lmadi. GPS ruxsatini tekshiring","err"),{enableHighAccuracy:true,timeout:8000}))}
-/* ===== Bildirgi: hududlar bo'yicha Word fayl yaratib Telegramga yuborish ===== */
-function vBil(s){BIL.view(s)}
-const BIL=(()=>{
- const TPL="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";
- const ZIPJS="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
- const MIME="application/vnd.openxmlformats-officedocument.wordprocessingml.document";
- const COLORS=['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#00acc1','#6d4c41','#d81b60'];
- const LAYERS={osm:{url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',attr:'© OpenStreetMap'},sat:{url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',attr:'Esri World Imagery'}};
- const X=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const RPR='<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="28"/><w:szCs w:val="28"/><w:lang w:val="uz-Latn-UZ"/></w:rPr>';
-const RPR12=b=>'<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'+(b?'<w:b/>':'')+'<w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="uz-Latn-UZ"/></w:rPr>';
-function rowXml(n,r){
-  return '<w:p><w:pPr><w:tabs><w:tab w:val="left" w:pos="5103"/><w:tab w:val="right" w:pos="9355"/></w:tabs><w:spacing w:after="0"/>'+RPR+'</w:pPr><w:r>'+RPR+
-    '<w:t xml:space="preserve">'+X(n+'.'+r.name)+'</w:t><w:tab/><w:t xml:space="preserve">'+X(r.marka)+'</w:t><w:tab/><w:t xml:space="preserve">'+X(r.len)+'</w:t></w:r></w:p>';
-}
-function fmtC(p){return p[0].toFixed(6)+', '+p[1].toFixed(6);}
-function mapBlockXml(m,i,cx,cy){
-  const P=(ppr,rpr,t)=>'<w:p><w:pPr>'+ppr+rpr+'</w:pPr><w:r>'+rpr+'<w:t xml:space="preserve">'+X(t)+'</w:t></w:r></w:p>';
-  let x=P('<w:keepNext/>'+(i%2===0?'<w:pageBreakBefore/>':'')+'<w:spacing w:before="'+(i%2?360:0)+'" w:after="80"/>',RPR12(true),m.n+'.'+m.name+(m.len?'  ('+m.len+')':''));
-  x+='<w:p><w:pPr><w:keepNext/><w:spacing w:after="80"/><w:jc w:val="center"/></w:pPr><w:r><w:drawing>'+
-    '<wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+(1000+i*2)+'" name="Xarita '+(i+1)+'"/>'+
-    '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'+
-    '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="'+(1001+i*2)+'" name="map'+(i+1)+'.png"/><pic:cNvPicPr/></pic:nvPicPr>'+
-    '<pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="rIdMap'+(i+1)+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'+
-    '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
-  x+=P('<w:spacing w:after="0"/><w:ind w:left="360"/>',RPR12(false),'A: '+fmtC(m.a)+'      B: '+fmtC(m.b));
-  return x;
-}
-async function buildDocx(JSZipLib,b64,data){
-  const zip=await JSZipLib.loadAsync(b64,{base64:true});
-  let xml=await zip.file('word/document.xml').async('string');
-  const rows=data.rows.map((r,i)=>rowXml(i+1,r)).join('');
-  xml=xml.split('<w:p><w:r><w:t>{{ROWS}}</w:t></w:r></w:p>').join(rows);
-  xml=xml.split('{{KIM}}').join(X(data.kim)).split('{{SANA}}').join(X(data.sana));
-  if(data.maps&&data.maps.length){
-    const cx=5940425;let blocks='',rl='';
-    data.maps.forEach((m,i)=>{
-      blocks+=mapBlockXml(m,i,cx,Math.round(cx*m.h/m.w));
-      zip.file('word/media/map'+(i+1)+'.png',m.png);
-      rl+='<Relationship Id="rIdMap'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/map'+(i+1)+'.png"/>';
-    });
-    xml=xml.replace('<w:sectPr',()=>blocks+'<w:sectPr');
-    let rels=await zip.file('word/_rels/document.xml.rels').async('string');
-    zip.file('word/_rels/document.xml.rels',rels.replace('</Relationships>',()=>rl+'</Relationships>'));
-    let ct=await zip.file('[Content_Types].xml').async('string');
-    if(!/Extension="png"/.test(ct))ct=ct.replace(/(<Types[^>]*>)/,'$1<Default Extension="png" ContentType="image/png"/>');
-    zip.file('[Content_Types].xml',ct);
-  }
-  zip.file('word/document.xml',xml);
-  return zip;
-}
-const IW=1200,IH=720;
-function proj(lat,lng,z){const s=256*Math.pow(2,z),r=lat*Math.PI/180;return [(lng+180)/360*s,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*s];}
-function loadTile(url){return new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';const to=setTimeout(()=>res(null),9000);im.onload=()=>{clearTimeout(to);res(im)};im.onerror=()=>{clearTimeout(to);res(null)};im.src=url;});}
-async function renderMapImage(items,key){
-  const pad=90,all=[].concat(...items.map(it=>it.r.pts));
-  let z=18;
-  for(;z>3;z--){
-    const ps=all.map(p=>proj(p[0],p[1],z));
-    const xs=ps.map(p=>p[0]),ys=ps.map(p=>p[1]);
-    if(Math.max(...xs)-Math.min(...xs)<=IW-2*pad&&Math.max(...ys)-Math.min(...ys)<=IH-2*pad)break;
-  }
-  const ps=all.map(p=>proj(p[0],p[1],z)),xs=ps.map(p=>p[0]),ys=ps.map(p=>p[1]);
-  const x0=(Math.min(...xs)+Math.max(...xs))/2-IW/2,y0=(Math.min(...ys)+Math.max(...ys))/2-IH/2;
-  const cv=document.createElement('canvas');cv.width=IW;cv.height=IH;const g=cv.getContext('2d');
-  async function paintTiles(k){
-    g.fillStyle='#e9ecef';g.fillRect(0,0,IW,IH);
-    const jobs=[];
-    for(let tx=Math.floor(x0/256);tx<=Math.floor((x0+IW)/256);tx++)for(let ty=Math.floor(y0/256);ty<=Math.floor((y0+IH)/256);ty++){
-      const u=LAYERS[k].url.replace('{z}',z).replace('{x}',tx).replace('{y}',ty);
-      jobs.push(loadTile(u).then(im=>{if(im){g.drawImage(im,Math.round(tx*256-x0),Math.round(ty*256-y0));return 1;}return 0;}));
-    }
-    return (await Promise.all(jobs)).reduce((a,b)=>a+b,0);
-  }
-  let used=key,ok=await paintTiles(key);
-  if(!ok&&key!=='osm'){used='osm';ok=await paintTiles('osm');}
-  const P=p=>{const q=proj(p[0],p[1],z);return [q[0]-x0,q[1]-y0];};
-  g.lineJoin='round';g.lineCap='round';
-  const multi=items.length>1;
-  items.forEach(it=>{
-    const c=COLORS[it.idx%COLORS.length],pts=it.r.pts.map(P);
-    g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));
-    g.strokeStyle='#fff';g.lineWidth=11;g.stroke();g.strokeStyle=c;g.lineWidth=6;g.stroke();
-  });
-  function dot(q,t,c){g.beginPath();g.arc(q[0],q[1],17,0,7);g.fillStyle=c;g.fill();g.lineWidth=3;g.strokeStyle='#fff';g.stroke();
-    g.fillStyle='#fff';g.font='bold '+(t.length>1?14:17)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,q[0],q[1]+1);}
-  items.forEach(it=>{
-    const c=COLORS[it.idx%COLORS.length],pts=it.r.pts.map(P);
-    dot(pts[0],multi?'A'+(it.idx+1):'A',c);dot(pts[pts.length-1],multi?'B'+(it.idx+1):'B',c);
-  });
-  if(multi){
-    g.font='bold 20px sans-serif';g.textAlign='left';g.textBaseline='middle';
-    const lines=items.map(it=>(it.idx+1)+' — '+(it.r.name||'')+(it.r.len?' ('+it.r.len+' m)':''));
-    const w=Math.min(IW-20,Math.max(...lines.map(l=>g.measureText(l).width))+50),h=lines.length*28+14;
-    g.fillStyle='rgba(255,255,255,.88)';g.fillRect(10,10,w,h);
-    lines.forEach((l,i)=>{g.fillStyle=COLORS[items[i].idx%COLORS.length];g.fillRect(20,10+14+i*28-6,12,12);g.fillStyle='#111';g.fillText(l,40,10+14+i*28);});
-  }
-  g.font='13px sans-serif';g.textAlign='right';g.textBaseline='alphabetic';
-  const at=ok?LAYERS[used].attr:'Xarita fon yuklanmadi — sxema';
-  g.fillStyle='rgba(255,255,255,.8)';g.fillRect(IW-g.measureText(at).width-18,IH-24,g.measureText(at).width+18,24);
-  g.fillStyle='#333';g.fillText(at,IW-8,IH-7);
-  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
-  return new Uint8Array(await blob.arrayBuffer());
-}
-
- /* ---- holat ---- */
- let stat={cls:"",text:""},lbl="Telegramga yuborish",B=null,zp=null,busy=false,M=null,tOsm=null,tSat=null,drawing=false,cur=[],cLine=null,cDots=[],drawn=[],layerKey="osm",edit=-1;
- const blank=()=>({name:"",marka:"",len:"",pts:null});
- const today=()=>typeof todayY==="function"?todayY():new Date().toISOString().slice(0,10);
- function fmtDate(s){const p=String(s).split("-");return p.length===3?p[2]+"."+p[1]+"."+p[0]:s}
- function get(){
-  if(B)return B;
-  try{const j=JSON.parse(localStorage.getItem("kb_bild")||"null");if(j&&Array.isArray(j.routes)&&j.routes.length)B=j}catch(e){}
-  if(!B)B={kim:"",sana:"",routes:[blank()]};
-  if(!B.kim)B.kim=nm(S.u);
-  B.sana=today();
-  return B}
- function paintBtn(){const b=$("bgo"),e=$("berr");if(b){b.disabled=busy;b.innerHTML=ic("send",18)+lbl}if(e){e.className="berr"+(stat.cls?" "+stat.cls:"");e.textContent=stat.text}}
- const fail=m=>{stat={cls:"",text:m};paintBtn()};
- const save=()=>{try{localStorage.setItem("kb_bild",JSON.stringify(B))}catch(e){}};
- function loadZip(){
-  if(window.JSZip)return Promise.resolve(window.JSZip);
-  return zp||(zp=new Promise((res,rej)=>{const s=document.createElement("script");s.src=ZIPJS;s.onload=()=>res(window.JSZip);s.onerror=()=>{zp=null;rej(new Error("Word kutubxonasi yuklanmadi: internetni tekshiring"))};document.head.appendChild(s)}))}
-
- /* ---- shakl ---- */
- function rowHtml(r,i){
-  const ok=!!r.pts;
-  return `<div class="card brow${ok?" done":""}"><span class="bnum">${i+1}</span>
-   <div class="bfield"><label>Hudud nomi</label><input value="${esc(r.name)}" placeholder="Jomard qishlog‘i" oninput="BIL.row(${i},'name',this.value)"></div>
-   <div class="bg2"><div><label>Marka</label><input list="bmk" value="${esc(r.marka)}" placeholder="VOK 12" oninput="BIL.row(${i},'marka',this.value)"></div>
-   <div><label>Uzunlik (m)</label><input type="number" min="0" inputmode="numeric" value="${esc(r.len)}" placeholder="600" oninput="BIL.row(${i},'len',this.value)"></div></div>
-   <div class="bact"><button class="btn ${ok?"sec":"go"} bmap" onclick="BIL.openMap(${i})">${ic("map",16)}${ok?"Chizilgan · "+esc(r.len)+" m":"Xaritada chizish"}</button><button class="btn dng xb" title="O'chirish" aria-label="O'chirish" onclick="BIL.del(${i})">${ic("trash",16)}</button></div></div>`}
- function view(s,force){
-  const b=get();loadZip().catch(()=>{});
-  if(!force&&s.firstElementChild&&s.firstElementChild.classList.contains("bil"))return;
-  if(!busy){stat={cls:"",text:""};lbl="Telegramga yuborish"}
-  s.innerHTML=`<div class="bil"><div class="bh"><h2>Bildirgi</h2><p>Kabel tortish bo‘yicha bildirgi: ma’lumotlarni kiriting va har bir hudud uchun xaritada yo‘nalishni chizing. Tayyor Word fayl Telegramga yuboriladi.</p></div>
-   <div class="card bg2"><div><label>Kim tomonidan (F.I.Sh)</label><input placeholder="F.Shoboyev" value="${esc(b.kim)}" oninput="BIL.set('kim',this.value)"></div>
-   <div><label>Sana</label><input type="date" value="${esc(b.sana)}" onchange="BIL.set('sana',this.value)"></div></div>
-   <div class="h">Hududlar</div><div id="brows">${b.routes.map(rowHtml).join("")}</div>
-   <datalist id="bmk"><option value="VOK 8"><option value="VOK 12"><option value="VOK 16"><option value="VOK 24"><option value="VOK 32"><option value="VOK 48"></datalist>
-   <div class="brow2"><button class="btn sec" onclick="BIL.add()">${ic("plus",16)}Hudud qo‘shish</button><button class="btn sec" onclick="BIL.clear()">${ic("trash",16)}Tozalash</button></div>
-   <div id="berr" class="berr"></div>
-   <button class="btn go bsend" id="bgo" onclick="BIL.send()"></button></div>`;paintBtn()}
- const renderRows=()=>{const e=$("brows");if(e)e.innerHTML=get().routes.map(rowHtml).join("")};
- function set(k,v){get()[k]=v;save()}
- function row(i,k,v){const r=get().routes[i];if(r){r[k]=v;save()}}
- function add(){get().routes.push(blank());save();renderRows();const n=document.querySelectorAll("#brows .brow");const l=n[n.length-1];if(l){l.scrollIntoView({behavior:"smooth",block:"center"});const f=l.querySelector("input");f&&f.focus({preventScroll:true})}}
- function del(i){const b=get();if(b.routes.length>1)b.routes.splice(i,1);else b.routes[0]=blank();save();renderRows()}
- function clear(){modal("Bildirgi tozalansinmi?",`<p class="mut sm">Kiritilgan hududlar va chizilgan yo‘nalishlar o‘chiriladi.</p>`,"Tozalash",()=>{const b=get();b.routes=[blank()];save();view($("side"),true)})}
-
- /* ---- xarita (hudud yo'nalishini chizish) ---- */
- const abIcon=t=>L.divIcon({className:"",html:'<div class="bab">'+t+'</div>',iconSize:[28,28],iconAnchor:[14,14]});
- const plen=pts=>{let n=0;for(let i=1;i<pts.length;i++)n+=L.latLng(pts[i-1]).distanceTo(L.latLng(pts[i]));return Math.round(n)};
- const stx=t=>{const e=$("bst");if(e)e.textContent=t};
- function ensureMap(){
-  if(M)return;
-  M=L.map("bmapEl",{zoomControl:true,preferCanvas:true}).setView([39.77,64.42],13);
-  tOsm=L.tileLayer(LAYERS.osm.url,{maxZoom:19,attribution:LAYERS.osm.attr}).addTo(M);
-  tSat=L.tileLayer(LAYERS.sat.url,{maxZoom:19,attribution:LAYERS.sat.attr});
-  M.on("click",e=>{if(!drawing)return;cur.push([e.latlng.lat,e.latlng.lng]);redraw()});
-  loc(true)}
- function loc(quiet){
-  if(!navigator.geolocation||!M)return;
-  navigator.geolocation.getCurrentPosition(p=>{M.setView([p.coords.latitude,p.coords.longitude],16)},()=>{if(!quiet)stx("Joylashuvni aniqlab bo‘lmadi.")},{enableHighAccuracy:true,timeout:10000})}
- function redraw(){
-  if(cLine){M.removeLayer(cLine);cLine=null}
-  cDots.forEach(d=>M.removeLayer(d));cDots=[];
-  if(cur.length){
-   cLine=L.polyline(cur,{color:"#ffb300",weight:5}).addTo(M);
-   cur.forEach(p=>cDots.push(L.circleMarker(p,{radius:5,color:"#fff",weight:2,fillColor:"#ffb300",fillOpacity:1}).addTo(M)));
-   stx("Nuqtalar: "+cur.length+" · uzunlik: "+plen(cur)+" m")}}
- function showRow(){
-  drawn.forEach(l=>M.removeLayer(l));drawn=[];
-  const r=get().routes[edit];if(!r)return;
-  $("btl").textContent=(edit+1)+"-hudud: "+(r.name||"nomi yozilmagan");
-  if(r.pts){
-   const c=COLORS[edit%COLORS.length];
-   drawn.push(L.polyline(r.pts,{color:c,weight:5}).addTo(M));
-   drawn.push(L.marker(r.pts[0],{icon:abIcon("A"),interactive:false}).addTo(M));
-   drawn.push(L.marker(r.pts[r.pts.length-1],{icon:abIcon("B"),interactive:false}).addTo(M));
-   M.fitBounds(L.latLngBounds(r.pts).pad(.3));
-   stx("Chizilgan: "+r.len+" m. Qayta chizish uchun “Chizish” ni bosing.")
-  }else stx("“Chizish” ni bosing, so‘ng xaritada nuqtalarni belgilang (birinchisi — A, oxirgisi — B).")}
- function setDrawing(on){
-  drawing=on;
-  const d=$("bDraw"),u=$("bUndo");if(d)d.textContent=on?"Tugatish":"Chizish";if(u)u.style.display=on?"":"none";
-  cur=[];if(M)redraw();if(on)stx("Xaritada nuqtalarni belgilang.")}
- function finish(){
-  if(cur.length<2){stx("Kamida 2 nuqta kerak: chizma saqlanmadi.");return false}
-  const r=get().routes[edit];r.pts=cur.slice();r.len=String(plen(cur));save();
-  setDrawing(false);showRow();stx("Saqlandi: "+r.len+" m.");return true}
- function openMap(i){
-  edit=i;cur=[];drawing=false;$("bov").classList.add("on");
-  $("btl").textContent=(i+1)+"-hudud: "+(get().routes[i].name||"nomi yozilmagan");
-  stx("Xarita yuklanmoqda...");
-  const to=new Promise((_,r)=>setTimeout(()=>r(new Error("t")),15000));
-  Promise.race([needMap(),to]).then(()=>{ensureMap();setTimeout(()=>{M.invalidateSize();setDrawing(false);showRow()},60)}).catch(()=>stx("Xarita yuklanmadi. Internetni tekshirib, qayta urining."))}
- function closeMap(){drawing=false;cur=[];$("bov").classList.remove("on");renderRows()}
- function done(){if(drawing&&!finish())return;closeMap()}
- function draw(){if(!M)return;if(!drawing)setDrawing(true);else finish()}
- function undo(){cur.pop();redraw();if(!cur.length)stx("Xaritada nuqtalarni belgilang.")}
- function lay(){
-  if(!M)return;const b=$("bLay");
-  if(layerKey==="osm"){M.removeLayer(tOsm);tSat.addTo(M);layerKey="sat";b.textContent="Sxema"}
-  else{M.removeLayer(tSat);tOsm.addTo(M);layerKey="osm";b.textContent="Sputnik"}}
-
- /* ---- Word yaratish va Telegramga yuborish ---- */
- async function send(){
-  if(busy)return;
-  const b=get();stat={cls:"",text:""};paintBtn();
-  const kim=String(b.kim||"").trim();
-  if(!kim)return fail("“Kim tomonidan” maydonini to‘ldiring.");
-  if(!b.sana)return fail("Sanani tanlang.");
-  const used=b.routes.map((r,i)=>({r,i})).filter(o=>o.r.name.trim()||o.r.pts);
-  if(!used.length)return fail("Kamida bitta hudud nomini kiriting.");
-  for(const o of used){
-   if(!o.r.name.trim())return fail((o.i+1)+"-qatorga hudud nomini yozing.");
-   if(!o.r.pts)return fail((o.i+1)+"-hudud ("+o.r.name.trim()+") xaritada chizilmagan. “Xaritada chizish” tugmasini bosib yo‘nalishni chizing: usiz fayl yaratilmaydi.")}
-  if(!navigator.onLine)return fail("Internet yo‘q: Telegramga yuborib bo‘lmaydi.");
-  busy=true;
-  const lab=m=>{lbl=m;paintBtn()};
-  try{
-   lab("Tayyorlanmoqda…");
-   const Z=await loadZip(),sana=fmtDate(b.sana),fl=o=>String(o.r.len).trim();
-   const rows=used.map(o=>({name:o.r.name.trim(),marka:o.r.marka.trim(),len:fl(o)?fl(o)+"m":""})),maps=[];
-   for(let k=0;k<used.length;k++){
-    const o=used[k];lab("Xarita "+(k+1)+"/"+used.length+"…");
-    maps.push({png:await renderMapImage([{r:o.r,idx:o.i}],layerKey),w:IW,h:IH,n:k+1,name:o.r.name.trim(),len:fl(o)?fl(o)+" m":"",a:o.r.pts[0],b:o.r.pts[o.r.pts.length-1]})}
-   lab("Word fayl yig‘ilmoqda…");
-   const zip=await buildDocx(Z,TPL,{kim,sana,rows,maps}),b64=await zip.generateAsync({type:"base64"});
-   if(b64.length>19000000)throw new Error("Fayl juda katta ("+Math.round(b64.length*.75/1e6)+" MB). Hududlar sonini kamaytiring.");
-   lab("Telegramga yuborilmoqda…");
-   const name="Bildirgi_"+sana+".docx",tot=used.reduce((s,o)=>s+(parseInt(o.r.len,10)||0),0);
-   const{j}=await api("sendFile",{name,b64,mime:MIME,cap:"📄 Bildirgi · "+sana+"\n👤 "+kim+"\n📍 Hududlar: "+used.map(o=>o.r.name.trim()).join(", ")+"\n📏 Jami: "+tot+" m\n📲 Yubordi: "+nm(S.u)});
-   if(j.err)throw new Error(j.err);
-   stat={cls:"bok",text:"✓ Telegramga yuborildi: "+name};toast("Bildirgi Telegramga yuborildi","ok")
-  }catch(e){fail(/Failed to fetch|NetworkError|Load failed/i.test(e.message)?"Yuborilmadi: internet yo‘q yoki server javob bermadi.":e.message)}
-  busy=false;lbl="Telegramga yuborish";paintBtn()}
- return{view,set,row,add,del,clear,send,openMap,closeMap,done,draw,undo,loc:()=>loc(false),lay}
-})();
-
 function bgFull(){setTimeout(()=>{const e0=ep;if(!S||fullV||drawing||Q.length||running||document.hidden)return;api("list",{full:1}).then(({j})=>{if(!S||e0!=ep||j.err||Q.length||drawing)return;adopt(j,1)}).catch(()=>{})},2500)}
 if(S){$("login").style.display="none";
  if(D.baraban.length||D.tuman.length){const sp=$("splash");sp&&sp.remove();start();loadParts().then(j=>{if(j)adopt(j)}).catch(()=>{})}
