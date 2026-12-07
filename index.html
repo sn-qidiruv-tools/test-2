@@ -427,6 +427,35 @@ nav .nsep{display:none}
  nav .lo{margin-top:auto;color:var(--dg)}
  #fab{left:624px}
 }
+/* ===== v8 ===== */
+/* Leaflet CSS keyinroq yuklanadi va popupni oqartirib qo'yardi: mavzuga moslaymiz */
+.leaflet-popup .leaflet-popup-content-wrapper{background:var(--pn);color:var(--tx);border-radius:26px;box-shadow:var(--shg)}
+.leaflet-popup .leaflet-popup-tip{background:var(--pn);box-shadow:none}
+.leaflet-popup .leaflet-popup-close-button{color:var(--dim)}
+.leaflet-container .pi a{color:var(--bl)}
+.pi .btn.s.kml{gap:6px;padding:8px 14px}
+/* barcha oynalar ekran markazida, animatsiya bilan */
+.ov{align-items:center;padding:16px;animation:v2f .25s both}
+.modal{width:100%;max-width:440px;border-radius:30px;padding:24px 22px 20px;box-shadow:var(--shg);max-height:calc(100% - 8px);overflow-y:auto;animation:v8pop .42s var(--sp) both}
+.modal::before{display:none}
+.modal h3{font-size:20px;margin:0 0 14px}
+@keyframes v8pop{from{opacity:0;transform:translateY(22px) scale(.9)}}
+/* xarita: telefonda ham oldindan tayyor turadi, yuklanguncha och kulrang fon */
+@media(max-width:899px){
+ main{position:relative}
+ .mapw{display:block;visibility:hidden;position:absolute;inset:0;pointer-events:none}
+ body[data-m="1"] .mapw{visibility:visible;pointer-events:auto}
+}
+@keyframes v8sh{from{background-position:120% 0}to{background-position:-100% 0}}
+#map.leaflet-container{background:linear-gradient(110deg,#e4e7ec 8%,#eef0f4 18%,#e4e7ec 33%);background-size:220% 100%;animation:v8sh 1.5s linear infinite}
+html[data-theme=dark] #map.leaflet-container{background:linear-gradient(110deg,#232830 8%,#2c323c 18%,#232830 33%);background-size:220% 100%}
+body.mapok #map.leaflet-container{animation:none}
+/* xarita tugmalari: faqat belgi, chap ustunda */
+#lcol{gap:10px}
+#lcol .ci{width:46px;height:46px}
+/* baraban kartasi: tuman nomi sarlavhada, tugmalarga halaqit bermaydi */
+.tn{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600;color:var(--dim)}
+.dc.cur{box-shadow:inset 0 0 0 2px var(--bl)}
 </style>
 </head>
 <body data-t="baraban" data-m="0">
@@ -442,7 +471,7 @@ nav .nsep{display:none}
   <button id="rf" onclick="refresh(true)" title="Yangilash"></button><button id="mn" onclick="toggleMenu(event)" title="Menyu" aria-label="Menyu"></button></header>
  <nav id="nav"></nav>
  <main><div class="side ani" id="side"></div>
-  <div class="mapw"><div id="map"></div><div id="lcol"><button id="mb" class="btn sec s" onclick="backList()"></button><button id="rl" class="btn sec tool" onclick="toggleMeas()" title="Masofani o'lchash"></button><div id="lg"></div><div id="mnote"></div></div><div id="rcol"><div id="bm"><button data-b="osm" class="on">Sxema</button><button data-b="sat">Sputnik</button></div><button id="gps" class="btn sec tool" onclick="locate()" title="Mening joyim"></button></div>
+  <div class="mapw"><div id="map"></div><div id="lcol"><button id="mb" class="btn sec s" onclick="backList()"></button><button id="rl" class="btn sec tool ci" onclick="toggleMeas()" title="Masofani o'lchash" aria-label="Masofani o'lchash"></button><button id="gps" class="btn sec tool ci" onclick="locate()" title="Mening joyim" aria-label="Mening joyim"></button><div id="lg"></div><div id="mnote"></div></div><div id="rcol"><div id="bm"><button data-b="osm" class="on">Sxema</button><button data-b="sat">Sputnik</button></div></div>
    <div id="dbar"><div class="dr0"><span id="dinfo"></span><span id="gq">GPS: —</span></div>
    <div class="dr1"><div style="min-width:0"><div id="meter">0 m</div><div id="ab"></div></div><button id="au" class="btn s" onclick="toggleAuto()"></button></div>
    <div id="gh"></div>
@@ -481,7 +510,8 @@ function netChk(){const e=$("offl");if(e)e.classList.toggle("on",!navigator.onLi
 function netDown(v){if(apiDown!==v){apiDown=v;netChk()}}
 function retryNet(){apiDown=false;netChk();if(navigator.onLine&&S)refresh(true)}
 addEventListener("offline",netChk);addEventListener("online",()=>{apiDown=false;netChk();if(S&&!document.hidden)refresh()});
-async function api(action,x={}){let r,t;try{r=await fetch(API,{method:"POST",body:JSON.stringify({...x,action,u:S.u,p:S.p})});t=await r.text()}catch(e){netDown(true);throw e}netDown(false);return{j:JSON.parse(t),t}}
+let lastFail=0;
+async function api(action,x={}){const t0=Date.now();let r,t;try{r=await fetch(API,{method:"POST",body:JSON.stringify({...x,action,u:S.u,p:S.p})});t=await r.text()}catch(e){lastFail=Date.now();netDown(true);throw e}if(t0>lastFail)netDown(false);return{j:JSON.parse(t),t}}
 function cache(){S.rol=D.rol||S.rol;try{localStorage.setItem("kb_s",JSON.stringify(S));{const ac=D.baraban.filter(b=>!isFin(b)),ids=new Set(ac.map(b=>b.id));localStorage.setItem("kb_d",JSON.stringify({baraban:ac,kabel:D.kabel.filter(l=>ids.has(l.baraban)),tuman:D.tuman,names:D.names}))}}catch(e){}}
 function mergePart(j){
  Object.assign(D,{rol:j.rol,ism:j.ism,names:j.names,tuman:j.tuman});
@@ -527,7 +557,9 @@ function enq(a,x,msg){if(!navigator.onLine||apiDown){toast("Internet yo'q: amal 
 function modal(title,body,ok,fn,cf,cl){
  const o=document.createElement("div");o.className="ov";
  o.innerHTML=`<div class="modal"><h3>${title}</h3>${body}<div class="ma"><button class="btn sec" data-c>${cl||"Bekor"}</button>${ok?`<button class="btn" data-ok>${ok}</button>`:""}</div></div>`;
- document.body.appendChild(o);const x=()=>o.remove();
+ document.body.appendChild(o);const vv=window.visualViewport,fit=()=>{if(vv){o.style.top=vv.offsetTop+"px";o.style.bottom="auto";o.style.height=vv.height+"px"}};
+ if(vv){fit();vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit)}
+ const x=()=>{o.remove();if(vv){vv.removeEventListener("resize",fit);vv.removeEventListener("scroll",fit)}};
  o.onclick=e=>{if(e.target==o)x()};o.querySelector("[data-c]").onclick=()=>{cf&&cf();x()};
  const b=o.querySelector("[data-ok]");if(b)b.onclick=()=>{if(fn(o)!==false)x()};
  const f=o.querySelector("input,select");f&&f.focus()}
@@ -567,8 +599,8 @@ $("lm").innerHTML=ic("drum",24);$("offi").innerHTML=ic("wifi",30);netChk();
 function start(){
  $("login").style.display="none";$("ld").style.display="none";$("app").style.display="flex";
  $("who").textContent=nm(S.u)+" · "+(adm()?"admin":"xodim");
- if(isDesk()){$("au").style.display="none";$("gq").style.display="none"}$("ud1").innerHTML=ic("undo",15);$("ud2").innerHTML=ic("undo",15);$("au").innerHTML=ic("play",13)+" Avto";$("hm").innerHTML=ic("drum",20);$("rf").innerHTML=ic("ref");$("mn").innerHTML=ic("menu");buildMenu();$("gps").innerHTML=ic("loc",18)+"Joyim";$("rl").innerHTML=ic("ruler",18)+"O'lchash";$("fab").innerHTML=ic("plus",26);$("mb").innerHTML=ic("arr",16)+"Ro'yxat";
- tab=adm()&&innerWidth>=900?"panel":"baraban";
+ if(isDesk()){$("au").style.display="none";$("gq").style.display="none"}$("ud1").innerHTML=ic("undo",15);$("ud2").innerHTML=ic("undo",15);$("au").innerHTML=ic("play",13)+" Avto";$("hm").innerHTML=ic("drum",20);$("rf").innerHTML=ic("ref");$("mn").innerHTML=ic("menu");buildMenu();$("gps").innerHTML=ic("loc",21);$("rl").innerHTML=ic("ruler",21);$("fab").innerHTML=ic("plus",26);$("mb").innerHTML=ic("arr",16)+"Ro'yxat";
+ setTimeout(()=>{if(navigator.onLine)needMap()},innerWidth>=900?300:1800);tab=adm()&&innerWidth>=900?"panel":"baraban";
  delete $("nav").dataset.i;$("nav").innerHTML='<i class="nind"></i>'+[["panel","panel","Panel","do",1],["baraban","drum","Baraban","",0],["kabel","cable","Kabel","",0],["xarita","map","Xarita","mo",0],["-"],["tugagan","done","Tugagan barabanlar","do",0],["savat","trash","Savat","do",0],["tarix","clock","Amallar tarixi","do",1]].filter(n=>n[0]=="-"||!n[4]||adm()).map(n=>n[0]=="-"?'<i class="nsep"></i>':`<button data-t="${n[0]}" class="${n[3]}">${ic(n[1],21)}<span>${n[2]}</span></button>`).join("")+`<button data-t="logout" class="do lo">${ic("out",21)}<span>Chiqish</span></button>`;
  document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>b.dataset.t=="logout"?logout():nv(b.dataset.t));
  $("lg").innerHTML=Object.entries(TC).map(([k,c])=>`<span><i style="background:${c}"></i>${k.replace(" tuman","")}</span>`).join("");render(true);if(innerWidth>=900)setTimeout(needMap,250);resumeDraft();
@@ -580,7 +612,7 @@ function needMap(){
   const s=document.createElement("script");s.src=LJS;s.onload=()=>{
    map=L.map("map",{maxZoom:20,zoomControl:innerWidth>=900,preferCanvas:true}).setView([39.77,64.42],11);
    const osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:20,maxNativeZoom:19,attribution:"© OpenStreetMap"}),sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:20,maxNativeZoom:17,attribution:"Esri"});
-   const bmode=J("kb_bm")||"osm";let cur=bmode=="sat"?sat:osm;cur.addTo(map);
+   const bmode=J("kb_bm")||"osm";let cur=bmode=="sat"?sat:osm;cur.addTo(map);try{cur.once("load",()=>document.body.classList.add("mapok"))}catch(e){}
    document.querySelectorAll("#bm button").forEach(b=>{b.classList.toggle("on",b.dataset.b==bmode);b.onclick=()=>{map.removeLayer(cur);cur=b.dataset.b=="sat"?sat:osm;cur.addTo(map);document.querySelectorAll("#bm button").forEach(x=>x.classList.toggle("on",x==b));try{localStorage.setItem("kb_bm",JSON.stringify(b.dataset.b))}catch(e){}}});
    layer=L.layerGroup().addTo(map);dlayer=L.layerGroup().addTo(map);ml=L.layerGroup().addTo(map);me=L.layerGroup().addTo(map);
    map.on("click",e=>{if(drawing){pts.push([e.latlng.lat,e.latlng.lng]);paintD()}else if(meas){mp.push([e.latlng.lat,e.latlng.lng]);mrender()}});
@@ -655,6 +687,7 @@ function barTop(){const A=D.baraban.filter(b=>!isFin(b)&&(!ts()||b.tuman==ts()))
 function goDrum(id){
  const side=$("side"),el=side&&side.querySelector('#lst .card[data-id="'+id+'"]');
  if(!el){if(!goDrum.r){goDrum.r=1;F={q:"",t:"",m:"",h:""};render();setTimeout(()=>{goDrum.r=0;goDrum(id)},90)}return}
+ document.querySelectorAll("#bt .dc").forEach(x=>x.classList.toggle("cur",x.getAttribute("onclick")=="goDrum('"+id+"')"));
  const bt=$("bt"),off=(bt?bt.offsetHeight:0)+6,top=Math.max(0,el.getBoundingClientRect().top-side.getBoundingClientRect().top+side.scrollTop-off),at=Math.abs(side.scrollTop-top)<8;
  if(!at)side.scrollTo({top,behavior:"smooth"})}
 function vBar(s){const n=nF({m:F.m,h:F.h,t:ts()});
@@ -688,9 +721,9 @@ function finLine(b){const t=finT(b);if(!t)return"";let d="";if(b.sana){const n=M
 const togg=(id,btn)=>{const c=btn.closest(".card"),o=!c.classList.contains("open");c.classList.toggle("open",o);o?OP.add(id):OP.delete(id);btn.querySelector("span").textContent=o?"Yopish":"Batafsil"};
 function card(b,fin){
  const s=st(b),pct=Math.max(0,Math.min(100,b.left/b.metr*100)),o=OP.has(b.id);
- return `<div class="card ${adm()?"hx2":""} ${o?"open":""}${b.id==NEWC?" nw":""}${s[1]=="kam"?" tk":s[1]=="kritik"?" tc":""}" data-id="${b.id}"><div class="top"><span class="dot" style="background:${col(b.id)}"></span><span class="mk">${esc(b.marka)}</span>${fin?`<span class="pill ${s[1]}">${s[0]}</span>`:""}</div>${fin?`<div class="mut sm">№${esc(b.raqam)} · ${esc(b.tuman)}</div>${finLine(b)}`:""}
+ return `<div class="card ${adm()?"hx2":""} ${o?"open":""}${b.id==NEWC?" nw":""}${s[1]=="kam"?" tk":s[1]=="kritik"?" tc":""}" data-id="${b.id}"><div class="top"><span class="dot" style="background:${col(b.id)}"></span><span class="mk">${esc(b.marka)}</span>${fin?"":`<span class="tn">${esc(String(b.tuman).replace(/ tuman$/,""))}</span>`}${fin?`<span class="pill ${s[1]}">${s[0]}</span>`:""}</div>${fin?`<div class="mut sm">№${esc(b.raqam)} · ${esc(b.tuman)}</div>${finLine(b)}`:""}
  <div class="qr"><b class="qn ${s[1]}">${fm(b.left)}<small>metr qoldi</small></b><div class="qb"><div class="bar"><i class="${s[1]}" style="width:${pct}%"></i></div>${fin?`<span>jami ${fm(b.metr)} m</span>`:""}</div></div>
- <div class="row">${fin?"":`<button class="btn s go" onclick="draw('${b.id}')">${ic("route",15)}Chizishni boshlash</button>`}<button class="btn sec s tg" title="Batafsil" aria-label="Batafsil" onclick="togg('${b.id}',this)">${ic("chev",15)}<span>${o?"Yopish":"Batafsil"}</span></button></div>
+ <div class="row">${fin?"":`<button class="btn s go" onclick="askDraw('${b.id}')">${ic("route",15)}Chizishni boshlash</button>`}<button class="btn sec s tg" title="Batafsil" aria-label="Batafsil" onclick="togg('${b.id}',this)">${ic("chev",15)}<span>${o?"Yopish":"Batafsil"}</span></button></div>
  <div class="dtw"><div><div class="dt sm">${fin?"":`<div class="dh"><span class="pill ${s[1]}">${s[0]}</span><b>№${esc(b.raqam)}</b><span class="mut">${esc(b.tuman)}</span></div>`}<div>Ishlatildi: <b>${fm(b.used)} m</b> · Jami: <b>${fm(b.metr)} m</b></div><div class="mut">Qo'shilgan: ${b.sana?fmt(b.sana):"—"}</div>${b.izoh?`<div>${ii("note")} ${esc(b.izoh)}</div>`:""}<div class="row"><button class="btn sec s" onclick="showL('${b.id}')">${ic("cable",15)}Kabellar (${nk(b.id)})</button></div></div></div></div>
  ${adm()?`<div class="acts"><button class="btn sec" title="Tahrirlash" aria-label="Tahrirlash" onclick="editD('${b.id}')">${ic("edit",16)}</button><button class="btn dng" title="O'chirish" aria-label="O'chirish" onclick="delD('${b.id}')">${ic("trash",16)}</button></div>`:""}</div>`}
 function vTug(s){
@@ -775,7 +808,7 @@ function info(l){
  <div>${ii("ruler")} Uzunlik: <b>${fm(l.metr)} m</b>${l.avto?` (xaritadan: ${fm(l.avto)} m)`:""}</div><div>${ii("user")} Xodim: ${esc(nm(l.kim))}</div><div>${ii("clock")} ${fmt(l.vaqt)}</div>${l.izoh?`<div>${ii("pin")} Manzil: ${esc(l.izoh)}</div>`:""}
  <div><span class="ab">A</span> <a href="${mp(A)}" target="_blank" rel="noopener">${cc(A)}</a></div><div><span class="ab">B</span> <a href="${mp(B)}" target="_blank" rel="noopener">${cc(B)}</a></div><hr>
  <div>${ii("drum")} Barabanda: jami ${fm(b.metr)} m, qoldi <b>${fm(b.left)} m</b>${b.izoh?`<br>${ii("note")} ${esc(b.izoh)}`:""}</div>
- <div class="row"><button class="btn sec ci s" title="KML" aria-label="KML" onclick="exportKml('${l.id}')">${ic("pin",17)}</button>${can(l)?`<button class="btn sec s" onclick="startEdit('${l.id}')">Tahrirlash</button><button class="btn dng s" onclick="delL('${l.id}')">O'chirish</button>`:""}</div></div>`}
+ <div class="row"><button class="btn sec s kml" title="KML Telegramga yuborish" onclick="exportKml('${l.id}')">${ic("pin",15)}KML</button>${can(l)?`<button class="btn sec s" onclick="startEdit('${l.id}')">Tahrirlash</button><button class="btn dng s" onclick="delL('${l.id}')">O'chirish</button>`:""}</div></div>`}
 const MAXK=300;
 function visK(){
  let A,cut=false;
@@ -821,6 +854,8 @@ const isDesk=()=>innerWidth>=900&&!matchMedia("(pointer:coarse)").matches;
 const TCN={"Buxoro tuman":[39.7747,64.4286],"Kogon tuman":[39.7226,64.5517],"Qorovulbozor tuman":[39.4975,64.8056]};
 async function fitDrum(id){const b=bd(id),L2=D.kabel.filter(l=>l.baraban==id);await needGeo(L2.map(l=>l.id));
  const P=L2.map(gp).filter(Boolean).flat();if(P.length)map.fitBounds(P,{padding:[60,60],maxZoom:17});else{const c=TCN[b.tuman];c&&map.setView(c,13)}}
+function askDraw(id){const b=bd(id);if(!b)return;
+ modal("Chizishni boshlaysizmi?",`<p class="mut sm">Baraban №${esc(b.raqam)} · ${esc(b.marka)} (${esc(b.tuman)}). Qoldi: <b>${fm(b.left)} metr</b>. Xaritada A nuqtadan B nuqtagacha yo'nalishni chizasiz.</p>`,"Boshlash",()=>{draw(id)})}
 function draw(id){const b=bd(id);if(meas)toggleMeas();
  if(isFin(b))return toast("Bu barabanda kabel qolmagan","err");
  dr=id;pts=[];ed=null;lastF=null;ready=false;drawing=true;mv=1;gq(null);$("gh").textContent="";$("dinfo").textContent="Baraban №"+b.raqam+" · qoldi "+fm(b.left)+" m";toast("A nuqtadan B nuqtagacha xaritada bosib boring");
@@ -859,7 +894,9 @@ function kmlOf(A){
  const pm=A.filter(l=>gp(l)).map(l=>{const b=bd(l.baraban),P=gp(l),a=P[0],z=P[P.length-1],d=`Baraban №${b.raqam} (${b.marka}), ${b.tuman}\nUzunlik: ${fm(l.metr)} m\nXodim: ${nm(l.kim)}\nVaqt: ${fmt(l.vaqt)}${l.izoh?"\nManzil: "+l.izoh:""}`;
   return `<Placemark><name>${xe(l.izoh||("№"+b.raqam+" · "+fm(l.metr)+" m"))}</name><description>${xe(d)}</description><Style><LineStyle><color>${k(col(l.baraban))}</color><width>4</width></LineStyle></Style><LineString><tessellate>1</tessellate><coordinates>${P.map(p=>p[1]+","+p[0]+",0").join(" ")}</coordinates></LineString></Placemark><Placemark><name>A · №${xe(b.raqam)}</name><Point><coordinates>${a[1]},${a[0]},0</coordinates></Point></Placemark><Placemark><name>B · №${xe(b.raqam)}</name><Point><coordinates>${z[1]},${z[0]},0</coordinates></Point></Placemark>`}).join("");
  return `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Kabellar</name>${pm}</Document></kml>`}
-async function exportKml(id){const l=D.kabel.find(x=>x.id==id);toast("KML tayyorlanmoqda...");await needGeo([id]);
+function exportKml(id){const l=D.kabel.find(x=>x.id==id);if(!l)return;
+ modal("KML yuborilsinmi?",`<p class="mut sm">${esc(l.izoh||"Manzilsiz")} · ${fm(l.metr)} metr kabelning KML fayli Telegramga yuboriladi.</p>`,"Yuborish",()=>{doKml(id)})}
+async function doKml(id){const l=D.kabel.find(x=>x.id==id);toast("KML tayyorlanmoqda...");await needGeo([id]);
  if(!gp(l))return toast("Chizmani yuklab bo'lmadi","err");
  const b=bd(l.baraban),n=((l.izoh||"").trim()||"kabel-"+b.raqam).replace(/[\\/:*?"<>|]/g,"").slice(0,60)||"kabel",
   cap=`📍 ${l.izoh||"Manzilsiz"}\n🧵 ${b.marka} · №${b.raqam} · ${b.tuman}\n📏 ${fm(l.metr)} m\n👷 ${nm(l.kim)}\n🕒 ${fmt(l.vaqt)}`;
