@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="application-name" content="Kabel hisoboti">
+<meta name="application-name" content="CableX">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Kabel">
+<meta name="apple-mobile-web-app-title" content="CableX">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Kabel hisoboti</title>
+<title>CableX</title>
 <script>try{var t=localStorage.getItem("kb_theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t=="dark"?"#0e1521":"#ffffff"}catch(e){}</script>
 <style>
 :root{--bg:#f2f2f7;--bg2:#e4e8f5;--pn:#fff;--s2:rgba(120,120,128,.12);--bd:rgba(60,60,67,.14);--tx:#0b0b0f;--dim:rgba(60,60,67,.62);--bl:#007aff;--ok:#34c759;--wr:#ff9500;--dg:#ff3b30;--gl:rgba(255,255,255,.96);--gb:rgba(255,255,255,.8);--sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(20,30,70,.07);--shg:0 10px 36px rgba(20,30,70,.16);--sp:cubic-bezier(.32,.72,0,1);--r:22px;color-scheme:light}
@@ -456,22 +456,54 @@ body.mapok #map.leaflet-container{animation:none}
 /* baraban kartasi: tuman nomi sarlavhada, tugmalarga halaqit bermaydi */
 .tn{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600;color:var(--dim)}
 .dc.cur{box-shadow:inset 0 0 0 2px var(--bl)}
+/* ===== v9 ===== */
+/* kiritilgan matn aniq ko'rinsin: label rangidan meros olmaydi */
+:root{--ink:#000}
+html[data-theme=dark]{--ink:#fff}
+input,select,textarea,label input,label select{color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
+input::placeholder,textarea::placeholder{color:var(--dim);-webkit-text-fill-color:var(--dim);opacity:.65}
+select:invalid{color:var(--dim);-webkit-text-fill-color:var(--dim)}
+/* oynani yopish animatsiyasi; faqat "Bekor" bilan yopiladi */
+.ov.out{animation:v9fo .24s ease both;pointer-events:none}
+.ov.out .modal{animation:v9mo .24s ease both}
+@keyframes v9fo{to{opacity:0}}
+@keyframes v9mo{to{opacity:0;transform:translateY(14px) scale(.94)}}
+.modal.nope{animation:v9nope .34s ease}
+@keyframes v9nope{0%,100%{transform:none}30%{transform:scale(1.03)}60%{transform:scale(.985)}}
+/* KML: hamma joyda aylana, ichida KML yozuvi */
+.kmlc{width:46px;height:46px;padding:0!important;border-radius:50%!important;flex:none!important;display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px!important;line-height:1}
+.kmlc b{font-size:9px;font-weight:800;letter-spacing:.03em;line-height:1}
+.card .row .kmlc,.row .kmlc{width:42px;height:42px;min-height:42px}
+/* xarita tugmalari o'ng tomonda */
+#rcol{gap:10px}
+#rcol .ci{width:46px;height:46px}
+/* kompyuter: yon menyu belgi ko'rinishida, sichqoncha ustiga kelganda silliq kengayadi */
+@media(min-width:900px) and (hover:hover){
+ #app{grid-template-columns:88px minmax(0,1fr)}
+ #app>nav{width:72px;overflow:hidden;justify-self:start;z-index:1200;transition:width .34s cubic-bezier(.22,.9,.3,1),box-shadow .34s ease}
+ #app>nav:hover{width:240px;box-shadow:var(--shg)}
+ nav .nind{width:calc(100% - 20px)!important}
+ nav button{gap:0}
+ nav button span{display:block;max-width:0;margin-left:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .34s cubic-bezier(.22,.9,.3,1),margin-left .34s cubic-bezier(.22,.9,.3,1),opacity .22s ease}
+ #app>nav:hover button span{max-width:180px;margin-left:12px;opacity:1}
+ #fab{left:456px}
+}
 </style>
 </head>
 <body data-t="baraban" data-m="0">
 <form id="login" onsubmit="doLogin();return false">
- <div class="mark" id="lm"></div><h3>Kabel hisoboti</h3><p class="mut" style="margin:2px 0 18px">Hisob va xaritada kabel yo'nalishi</p>
+ <div class="mark" id="lm"></div><h3>CableX</h3><p class="mut" style="margin:2px 0 18px">Hisob va xaritada kabel yo'nalishi</p>
  <label>Login<input id="lu" autocomplete="username" required></label>
  <label>Parol<input id="lp" type="password" autocomplete="current-password" required></label>
  <div id="err"></div><button class="btn" style="width:100%">Kirish</button>
 </form>
 <div id="ld"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 <div id="app">
- <header><div class="logo"><div class="mark" id="hm"></div><div><b>Kabel hisoboti</b><small id="who"></small></div></div>
+ <header><div class="logo"><div class="mark" id="hm"></div><div><b>CableX</b><small id="who"></small></div></div>
   <button id="rf" onclick="refresh(true)" title="Yangilash"></button><button id="mn" onclick="toggleMenu(event)" title="Menyu" aria-label="Menyu"></button></header>
  <nav id="nav"></nav>
  <main><div class="side ani" id="side"></div>
-  <div class="mapw"><div id="map"></div><div id="lcol"><button id="mb" class="btn sec s" onclick="backList()"></button><button id="rl" class="btn sec tool ci" onclick="toggleMeas()" title="Masofani o'lchash" aria-label="Masofani o'lchash"></button><button id="gps" class="btn sec tool ci" onclick="locate()" title="Mening joyim" aria-label="Mening joyim"></button><div id="lg"></div><div id="mnote"></div></div><div id="rcol"><div id="bm"><button data-b="osm" class="on">Sxema</button><button data-b="sat">Sputnik</button></div></div>
+  <div class="mapw"><div id="map"></div><div id="lcol"><button id="mb" class="btn sec s" onclick="backList()"></button><div id="lg"></div><div id="mnote"></div></div><div id="rcol"><div id="bm"><button data-b="osm" class="on">Sxema</button><button data-b="sat">Sputnik</button></div><button id="rl" class="btn sec tool ci" onclick="toggleMeas()" title="Masofani o'lchash" aria-label="Masofani o'lchash"></button><button id="gps" class="btn sec tool ci" onclick="locate()" title="Mening joyim" aria-label="Mening joyim"></button></div>
    <div id="dbar"><div class="dr0"><span id="dinfo"></span><span id="gq">GPS: —</span></div>
    <div class="dr1"><div style="min-width:0"><div id="meter">0 m</div><div id="ab"></div></div><button id="au" class="btn s" onclick="toggleAuto()"></button></div>
    <div id="gh"></div>
@@ -481,7 +513,7 @@ body.mapok #map.leaflet-container{animation:none}
   </div></main>
  <button id="fab" class="btn" onclick="addD()" title="Baraban qo'shish"></button>
 </div>
-<div id="splash"><div class="mark sp-m" id="spm"></div><b style="font-size:22px;letter-spacing:-.02em">Kabel hisoboti</b><div class="sp-bar"><i></i></div><small class="mut">Ma'lumotlar yuklanmoqda...</small></div>
+<div id="splash"><div class="mark sp-m" id="spm"></div><b style="font-size:22px;letter-spacing:-.02em">CableX</b><div class="sp-bar"><i></i></div><small class="mut">Ma'lumotlar yuklanmoqda...</small></div>
 <div id="menu" class="menu"></div>
 <div id="sy"></div>
 <div id="offl" class="offl"><div class="offc"><div class="oi" id="offi"></div><h3>Internet aloqasi yo'q</h3><p>Ilovadan foydalanish uchun internetga ulaning. Aloqa tiklangach ilova o'zi davom etadi.</p><button class="btn" onclick="retryNet()">Qayta tekshirish</button></div></div>
@@ -559,8 +591,8 @@ function modal(title,body,ok,fn,cf,cl){
  o.innerHTML=`<div class="modal"><h3>${title}</h3>${body}<div class="ma"><button class="btn sec" data-c>${cl||"Bekor"}</button>${ok?`<button class="btn" data-ok>${ok}</button>`:""}</div></div>`;
  document.body.appendChild(o);const vv=window.visualViewport,fit=()=>{if(vv){o.style.top=vv.offsetTop+"px";o.style.bottom="auto";o.style.height=vv.height+"px"}};
  if(vv){fit();vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit)}
- const x=()=>{o.remove();if(vv){vv.removeEventListener("resize",fit);vv.removeEventListener("scroll",fit)}};
- o.onclick=e=>{if(e.target==o)x()};o.querySelector("[data-c]").onclick=()=>{cf&&cf();x()};
+ const x=()=>{if(o.dataset.cl)return;o.dataset.cl=1;o.classList.add("out");if(vv){vv.removeEventListener("resize",fit);vv.removeEventListener("scroll",fit)}setTimeout(()=>o.remove(),240)};
+ o.onclick=e=>{if(e.target==o){const m=o.querySelector(".modal");if(m){m.classList.remove("nope");void m.offsetWidth;m.classList.add("nope")}}};o.querySelector("[data-c]").onclick=()=>{cf&&cf();x()};
  const b=o.querySelector("[data-ok]");if(b)b.onclick=()=>{if(fn(o)!==false)x()};
  const f=o.querySelector("input,select");f&&f.focus()}
 const val=(o,n)=>o.querySelector("[name="+n+"]").value.trim();
@@ -601,7 +633,7 @@ function start(){
  $("who").textContent=nm(S.u)+" · "+(adm()?"admin":"xodim");
  if(isDesk()){$("au").style.display="none";$("gq").style.display="none"}$("ud1").innerHTML=ic("undo",15);$("ud2").innerHTML=ic("undo",15);$("au").innerHTML=ic("play",13)+" Avto";$("hm").innerHTML=ic("drum",20);$("rf").innerHTML=ic("ref");$("mn").innerHTML=ic("menu");buildMenu();$("gps").innerHTML=ic("loc",21);$("rl").innerHTML=ic("ruler",21);$("fab").innerHTML=ic("plus",26);$("mb").innerHTML=ic("arr",16)+"Ro'yxat";
  setTimeout(()=>{if(navigator.onLine)needMap()},innerWidth>=900?300:1800);tab=adm()&&innerWidth>=900?"panel":"baraban";
- delete $("nav").dataset.i;$("nav").innerHTML='<i class="nind"></i>'+[["panel","panel","Panel","do",1],["baraban","drum","Baraban","",0],["kabel","cable","Kabel","",0],["xarita","map","Xarita","mo",0],["-"],["tugagan","done","Tugagan barabanlar","do",0],["savat","trash","Savat","do",0],["tarix","clock","Amallar tarixi","do",1]].filter(n=>n[0]=="-"||!n[4]||adm()).map(n=>n[0]=="-"?'<i class="nsep"></i>':`<button data-t="${n[0]}" class="${n[3]}">${ic(n[1],21)}<span>${n[2]}</span></button>`).join("")+`<button data-t="logout" class="do lo">${ic("out",21)}<span>Chiqish</span></button>`;
+ delete $("nav").dataset.i;$("nav").innerHTML='<i class="nind"></i>'+[["panel","panel","Panel","do",1],["baraban","drum","Baraban","",0],["kabel","cable","Kabel","",0],["xarita","map","Xarita","mo",0],["-"],["tugagan","done","Tugagan barabanlar","do",0],["savat","trash","Savat","do",0],["tarix","clock","Amallar tarixi","do",1]].filter(n=>n[0]=="-"||!n[4]||adm()).map(n=>n[0]=="-"?'<i class="nsep"></i>':`<button data-t="${n[0]}" class="${n[3]}" title="${n[2]}">${ic(n[1],21)}<span>${n[2]}</span></button>`).join("")+`<button data-t="logout" class="do lo" title="Chiqish">${ic("out",21)}<span>Chiqish</span></button>`;
  document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>b.dataset.t=="logout"?logout():nv(b.dataset.t));
  $("lg").innerHTML=Object.entries(TC).map(([k,c])=>`<span><i style="background:${c}"></i>${k.replace(" tuman","")}</span>`).join("");render(true);if(innerWidth>=900)setTimeout(needMap,250);resumeDraft();
  if(Q.length)run();clearInterval(pollId);pollId=setInterval(()=>{if(!document.hidden&&!drawing&&!Q.length&&!document.querySelector(".ov")&&!(document.activeElement&&document.activeElement.tagName=="INPUT"))refresh()},45000)}
@@ -704,6 +736,7 @@ const todayY=()=>{const m=/^(\d\d)\.(\d\d)\.(\d{4})/.exec(fmt(new Date().toISOSt
 const kRange=n=>{if(!n)return["",""];const t=todayY(),p=t.split("-").map(Number);return[ymd(new Date(p[0],p[1]-1,p[2]-(n-1))),t]};
 function kPreset(n){const r=kRange(n);KF.from=r[0];KF.to=r[1];render()}
 function clrK(k){if(k=="t")setT("");else if(k=="d"){KF.from="";KF.to=""}else KF[k]="";render()}
+function kmlc(oc,t){return `<button class="btn sec kmlc" title="${t}" aria-label="${t}" onclick="${oc}">${ic("pin",14)}<b>KML</b></button>`}
 function kflags(){
  const ch=[];
  if(ts())ch.push([TC[ts()]||"#64748b",ts(),"t"]);
@@ -711,7 +744,7 @@ function kflags(){
  if(KF.u)ch.push(["var(--bl)","Xodim: "+nm(KF.u),"u"]);
  if(KF.from||KF.to)ch.push(["var(--bl)","Sana: "+(dmy(KF.from)||"...")+" – "+(dmy(KF.to)||"..."),"d"]);
  return ch.length?`<div class="af">${ch.map(c=>`<button class="fchip" style="--c:${c[0]}" onclick="clrK('${c[2]}')"><i></i>${esc(c[1])}<b>×</b></button>`).join("")}</div>`:""}
-function clrF(k){if(k!="h")setT("");if(k=="b")F={q:F.q,t:"",m:"",h:""};else if(k=="h")HF={q:HF.q,u:"",a:"",from:"",to:""};else KF={q:KF.q,t:"",b:"",u:"",from:"",to:""};const o=document.querySelector(".ov");o&&o.remove();render()}
+function clrF(k){if(k!="h")setT("");if(k=="b")F={q:F.q,t:"",m:"",h:""};else if(k=="h")HF={q:HF.q,u:"",a:"",from:"",to:""};else KF={q:KF.q,t:"",b:"",u:"",from:"",to:""};const o=document.querySelector(".ov");if(o){o.classList.add("out");setTimeout(()=>o.remove(),240)}render()}
 function list(){
  const q=F.q.toLowerCase(),A=D.baraban.filter(b=>!isFin(b)&&(!q||(b.raqam+" "+b.marka).toLowerCase().includes(q))&&(!ts()||b.tuman==ts())&&(!F.m||b.marka==F.m)&&(!F.h||st(b)[1]==F.h));
  $("lst").innerHTML=A.map(b=>card(b)).join("")||'<p class="mut">Baraban topilmadi</p>'}
@@ -735,7 +768,7 @@ function showL(id){KF={q:"",t:"",b:id,u:"",from:"",to:""};nv("kabel")}
 const can=l=>adm()||l.kim==S.u,lbtn=id=>`<button class="btn sec s" onclick="event.stopPropagation();startEdit('${id}')">${ic("edit",15)}</button><button class="btn dng s" onclick="event.stopPropagation();delL('${id}')">${ic("trash",15)}</button>`;
 function vKab(s){
  const n=nF({b:KF.b,u:KF.u,f:KF.from,z:KF.to,t:ts()});
- s.innerHTML=ldn()+`<div class="sum" id="ks" style="grid-template-columns:repeat(3,1fr)"></div><div class="srch"><input placeholder="Qidirish: baraban, xodim, joy" value="${esc(KF.q)}" oninput="KF.q=this.value;kabD()"><button class="btn sec ci" title="Filtr" aria-label="Filtr" onclick="openF('k')">${ic("filter",19)}${badge(n)}</button><button class="btn sec ci" title="KML Telegramga yuborish" aria-label="KML Telegramga yuborish" onclick="exportKmlAll()">${ic("pin",19)}</button></div>${kflags()}<div id="lst"></div>`;kabellar()}
+ s.innerHTML=ldn()+`<div class="sum" id="ks" style="grid-template-columns:repeat(3,1fr)"></div><div class="srch"><input placeholder="Qidirish: baraban, xodim, joy" value="${esc(KF.q)}" oninput="KF.q=this.value;kabD()"><button class="btn sec ci" title="Filtr" aria-label="Filtr" onclick="openF('k')">${ic("filter",19)}${badge(n)}</button>${kmlc("exportKmlAll()","KML Telegramga yuborish")}</div>${kflags()}<div id="lst"></div>`;kabellar()}
 function kfil(){
  const q=KF.q.toLowerCase(),a=KF.from?new Date(KF.from+"T00:00:00"):0,z=KF.to?new Date(KF.to+"T23:59:59"):0;
  return D.kabel.slice().reverse().filter(l=>{const b=bd(l.baraban),t=tsv(l.vaqt);return(!ts()||b.tuman==ts())&&(!KF.u||l.kim==KF.u)&&(!KF.b||l.baraban==KF.b)&&(!a||t>=a)&&(!z||t<=z)&&(!q||[b.raqam,b.marka,b.tuman,l.kim,nm(l.kim),l.izoh].join(" ").toLowerCase().includes(q))})}
@@ -746,7 +779,7 @@ function kabellar(){
   return `<div class="card kc ${c?"hx2":""}" style="--c:${col(l.baraban)}"><div class="top"><span class="mk">${esc(b.marka)}</span><b style="margin-left:auto">${fm(l.metr)} m</b></div>
   <div class="adr ${l.izoh?"":"e"}">${l.izoh?ii("pin")+" "+esc(l.izoh):"Manzil kiritilmagan"}</div>
   <div class="mut sm">№${esc(b.raqam)} · ${esc(b.tuman)} · ${fmt(l.vaqt)} · ${esc(nm(l.kim))}</div><div class="mut sm">A: ${cc(l.a)} · B: ${cc(l.b)}</div>
-  <div class="row"><button class="btn s" onclick="viewLine('${l.id}')">${ic("map",15)}Xaritada ko'rish</button><button class="btn sec ci s" title="KML" aria-label="KML" onclick="exportKml('${l.id}')">${ic("pin",17)}</button></div>
+  <div class="row"><button class="btn s" onclick="viewLine('${l.id}')">${ic("map",15)}Xaritada ko'rish</button>${kmlc(`exportKml('${l.id}')`,"KML")}</div>
   ${c?`<div class="acts"><button class="btn sec" title="Tahrirlash" aria-label="Tahrirlash" onclick="startEdit('${l.id}')">${ic("edit",16)}</button><button class="btn dng" title="O'chirish" aria-label="O'chirish" onclick="delL('${l.id}')">${ic("trash",16)}</button></div>`:""}</div>`}).join("")+(A.length>KL?`<button class="btn sec" style="width:100%;margin-bottom:10px" onclick="KL+=200;kabellar()">Yana ko'rsatish (${A.length-KL} ta qoldi)</button>`:"")||'<p class="mut">Kabel topilmadi</p>'}
 let TSm=false,TSel=new Set();
 function vTar(s){const n=nF({u:HF.u,a:HF.a,f:HF.from,z:HF.to}),sm=TSm&&adm();s.innerHTML=(D.tgerr?`<div class="warn"><b>Telegram xatosi:</b> ${esc(D.tgerr)}</div>`:"")+`<div class="srch"><input placeholder="Qidirish: xodim, amal, baraban..." value="${esc(HF.q)}" oninput="HF.q=this.value;tarD()"><button class="btn sec ci" title="Filtr" aria-label="Filtr" onclick="openFH()">${ic("filter",19)}${badge(n)}</button></div>`+(adm()?`<div class="hb"${sm?' style="display:none"':""}><button class="btn sec s" onclick="tMode(1)">${ic("done",15)}Tanlash</button><button class="btn dng s" onclick="delTAll()">${ic("trash",15)}Filtrdagi yozuvlarni o'chirish</button></div><div class="tbar" id="tbar"${sm?"":' style="display:none"'}><b id="tcnt"></b><button class="btn sec s" onclick="tAll()">Hammasi</button><button class="btn dng s" id="tdel" onclick="tDel()">${ic("trash",15)}O'chirish</button><button class="btn sec s" onclick="tMode(0)">Bekor</button></div>`:"")+`<div id="lst"></div>`;tarix()}
@@ -808,7 +841,7 @@ function info(l){
  <div>${ii("ruler")} Uzunlik: <b>${fm(l.metr)} m</b>${l.avto?` (xaritadan: ${fm(l.avto)} m)`:""}</div><div>${ii("user")} Xodim: ${esc(nm(l.kim))}</div><div>${ii("clock")} ${fmt(l.vaqt)}</div>${l.izoh?`<div>${ii("pin")} Manzil: ${esc(l.izoh)}</div>`:""}
  <div><span class="ab">A</span> <a href="${mp(A)}" target="_blank" rel="noopener">${cc(A)}</a></div><div><span class="ab">B</span> <a href="${mp(B)}" target="_blank" rel="noopener">${cc(B)}</a></div><hr>
  <div>${ii("drum")} Barabanda: jami ${fm(b.metr)} m, qoldi <b>${fm(b.left)} m</b>${b.izoh?`<br>${ii("note")} ${esc(b.izoh)}`:""}</div>
- <div class="row"><button class="btn sec s kml" title="KML Telegramga yuborish" onclick="exportKml('${l.id}')">${ic("pin",15)}KML</button>${can(l)?`<button class="btn sec s" onclick="startEdit('${l.id}')">Tahrirlash</button><button class="btn dng s" onclick="delL('${l.id}')">O'chirish</button>`:""}</div></div>`}
+ <div class="row">${kmlc(`exportKml('${l.id}')`,"KML Telegramga yuborish")}${can(l)?`<button class="btn sec s" onclick="startEdit('${l.id}')">Tahrirlash</button><button class="btn dng s" onclick="delL('${l.id}')">O'chirish</button>`:""}</div></div>`}
 const MAXK=300;
 function visK(){
  let A,cut=false;
